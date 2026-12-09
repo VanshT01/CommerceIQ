@@ -1,0 +1,23 @@
+{
+  "built_at": "2026-12-09T05:04:48.118272+00:00",
+  "tables": {
+    "mart_daily_revenue": 774,
+    "mart_monthly_revenue": 26,
+    "mart_customer_cohorts": 210,
+    "mart_category_performance": 74,
+    "mart_category_monthly": 1282,
+    "mart_seller_performance": 3068,
+    "mart_delivery_performance": 533,
+    "mart_geographic_performance": 27,
+    "mart_payment_analysis": 87,
+    "mart_review_analysis": 784,
+    "mart_executive_kpis": 5,
+    "order_explorer": 99441,
+    "item_explorer": 112650,
+    "audit_ingestion": 9,
+    "audit_pipeline_runs": 4,
+    "audit_dbt_results": 0,
+    "warehouse_row_counts": 31
+  },
+  "privacy": "aggregates + pseudonymous integer keys; state-level geography only"
+}

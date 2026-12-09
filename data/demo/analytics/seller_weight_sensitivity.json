@@ -1,0 +1,42 @@
+{
+  "equal": {
+    "weights": {
+      "on_time": 0.25,
+      "review": 0.25,
+      "handoff": 0.25,
+      "cancel": 0.25
+    },
+    "spearman_vs_base": 0.9729158534573109,
+    "bottom_decile_jaccard_vs_base": 0.7971014492753623
+  },
+  "delivery_heavy": {
+    "weights": {
+      "on_time": 0.5,
+      "review": 0.2,
+      "handoff": 0.15,
+      "cancel": 0.15
+    },
+    "spearman_vs_base": 0.9747491057248192,
+    "bottom_decile_jaccard_vs_base": 0.8235294117647058
+  },
+  "review_heavy": {
+    "weights": {
+      "on_time": 0.2,
+      "review": 0.5,
+      "handoff": 0.15,
+      "cancel": 0.15
+    },
+    "spearman_vs_base": 0.9761049661389615,
+    "bottom_decile_jaccard_vs_base": 0.8507462686567164
+  },
+  "no_handoff": {
+    "weights": {
+      "on_time": 0.4,
+      "review": 0.4,
+      "handoff": 0.0,
+      "cancel": 0.2
+    },
+    "spearman_vs_base": 0.9827875697027015,
+    "bottom_decile_jaccard_vs_base": 0.7464788732394366
+  }
+}

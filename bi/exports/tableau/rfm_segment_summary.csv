@@ -1,0 +1,8 @@
+segment,customers,observed_gmv,avg_order_value,avg_orders,avg_recency_days,median_spend,customer_share,gmv_share,recommended_action
+Champions,1507,548037.52,169.50383009447972,2.159256801592568,133.83941605839416,270.52,0.01586482787661859,0.034828405587657915,Protect: early access / loyalty perks; monitor service quality for their orders closely.
+Loyal Repeat,339,33246.57,48.638893805309735,2.0206489675516224,134.12094395280235,100.44,0.003568796715443731,0.0021128572079489377,Grow basket size with cross-category recommendations; ask for reviews/referrals.
+At-Risk Repeat,1041,308641.49,143.0759702209414,2.0787704130643614,385.0662824207493,210.56,0.010959048320875882,0.01961451652963298,"Win-back test: personalised reminder or coupon, measured with a holdout group."
+Promising New,36609,6027923.17,164.6568649785572,1.0,93.12237427954875,108.25,0.38539846299610486,0.38308135000684007,Second-purchase nurture within the typical repeat window (post-delivery follow-up).
+High-Value Lapsed,21125,6325373.56,299.4259673372781,1.0,338.90963313609467,207.32,0.22239183071902305,0.4019846594465423,Targeted reactivation in their first-purchase category; validate with a holdout test.
+One-Time Purchasers,11283,812907.91,72.04714260391741,1.0,222.3031995036781,68.11,0.11878092430782188,0.05166121909845756,Low-cost lifecycle email; prioritise below higher-value segments.
+Inactive,23086,1679230.35,72.73803820497271,1.0,398.5510699125011,70.17500000000001,0.24303610906411202,0.10671699212292027,Suppress from paid re-engagement; include only in low-cost broad campaigns.

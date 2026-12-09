@@ -1,0 +1,33 @@
+{
+  "features": "log1p(recency_days), log1p(orders), log1p(observed_gmv), standardised",
+  "silhouette_by_k": {
+    "2": 0.4218759168589453,
+    "3": 0.405456008539292,
+    "4": 0.394847477141041,
+    "5": 0.3561558906118486,
+    "6": 0.3504587836701186,
+    "7": 0.34648994218704765,
+    "8": 0.34620568747586505
+  },
+  "best_k": 2,
+  "best_silhouette": 0.4218759168589453,
+  "silhouette_sample_size": 20000,
+  "adjusted_rand_index_vs_rfm_segments": 0.09532455153151505,
+  "cluster_profiles": [
+    {
+      "cluster": 0,
+      "customers": 71822,
+      "recency_days": 276.0,
+      "repeat_share": 5.569324162512879e-05,
+      "median_spend": 101.225
+    },
+    {
+      "cluster": 1,
+      "customers": 23168,
+      "recency_days": 58.0,
+      "repeat_share": 0.12443888121546962,
+      "median_spend": 135.74
+    }
+  ],
+  "conclusion": "Best silhouette 0.42 at k=2. Clusters mostly separate one-time from repeat buyers and split the rest by recency/spend - the same axes as the rule-based RFM segments but with less interpretable boundaries. The rule-based RFM segments are kept as the primary segmentation."
+}

@@ -1,0 +1,73 @@
+{
+  "model_version": "demand_forecast_v1",
+  "trained_at": "2026-12-09T04:58:48.141843+00:00",
+  "random_seed": 42,
+  "target": "daily valid (non-canceled) orders",
+  "series_period": [
+    "2017-01-01",
+    "2018-08-31"
+  ],
+  "series_length_days": 608,
+  "horizon_days": 28,
+  "backtest_origins": [
+    "2018-01-01",
+    "2018-01-29",
+    "2018-02-26",
+    "2018-03-26",
+    "2018-04-23",
+    "2018-05-21",
+    "2018-06-18",
+    "2018-07-16",
+    "2018-08-04"
+  ],
+  "selected_model": "hgb_direct",
+  "selection_metric": "backtest MAE (all origins, horizons 1-28)",
+  "metrics": [
+    {
+      "model": "hgb_direct",
+      "mae": 53.990724786034995,
+      "rmse": 71.24835947456363,
+      "wape": 0.24292355817170436,
+      "bias": -13.559026578812885,
+      "n": 252.0
+    },
+    {
+      "model": "ets_damped",
+      "mae": 59.50048394604756,
+      "rmse": 82.06434845306372,
+      "wape": 0.2677139329096555,
+      "bias": -13.076555764869802,
+      "n": 252.0
+    },
+    {
+      "model": "seasonal_naive_7",
+      "mae": 64.98412698412699,
+      "rmse": 90.51036948398225,
+      "wape": 0.2923868018854449,
+      "bias": -4.015873015873016,
+      "n": 252.0
+    },
+    {
+      "model": "naive_last",
+      "mae": 78.57936507936508,
+      "rmse": 101.40215394850755,
+      "wape": 0.35355663476646193,
+      "bias": -41.58730158730159,
+      "n": 252.0
+    }
+  ],
+  "selected_vs_seasonal_naive_mae_improvement": 0.16917057608202135,
+  "interval_method": "Empirical 10th/90th percentiles of backtest errors per horizon week (80% interval)",
+  "interval_empirical_coverage_in_backtest": 0.7777777777777778,
+  "forecast_period": [
+    "2018-09-01",
+    "2018-09-28"
+  ],
+  "forecast_note": "Forecast for Sep 2018. The dataset's Sep/Oct 2018 records are truncated, so this forecast cannot be validated against actuals.",
+  "weekly_series_weeks": 87,
+  "limitations": [
+    "Only ~20 months of reliable history: yearly seasonality cannot be estimated beyond one Black Friday.",
+    "Holiday effects are represented by a seed calendar; promotions and marketing spend are unobserved.",
+    "Errors measured on 2018 origins only; regime changes (e.g., the May-2018 truckers' strike) are not modelled explicitly."
+  ]
+}

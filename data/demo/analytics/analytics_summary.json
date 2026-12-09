@@ -1,0 +1,555 @@
+{
+  "revenue": {
+    "analysis_window": {
+      "start": "2017-01-01",
+      "end": "2018-08-31"
+    },
+    "gmv": 15683706.74,
+    "item_sales_value": 13449529.68,
+    "freight_value": 2234177.06,
+    "payments_observed": 15687157.17,
+    "orders_placed": 99092,
+    "valid_orders": 97910,
+    "delivered_orders": 96211,
+    "canceled_orders": 1182,
+    "cancel_rate": 0.011928309046138941,
+    "unique_customers": 94707,
+    "avg_order_value": 160.18493248902053,
+    "repeat_customer_rate": 0.030356784609374174,
+    "on_time_rate": 0.932112304190098,
+    "avg_review_score": 4.1172657206655625,
+    "full_history_gmv": 15735527.03,
+    "jan_aug_gmv_2017": 3574992.04,
+    "jan_aug_gmv_2018": 8593137.5,
+    "jan_aug_yoy_growth": 1.4036801771452336,
+    "last_complete_month": "2018-08-01",
+    "last_month_gmv": 996973.51,
+    "last_month_mom_growth": -0.041172096601102215,
+    "last_month_yoy_growth": 0.5062217980046397,
+    "peak_month": "2017-11-01",
+    "peak_month_gmv": 1172191.68,
+    "peak_day": "2017-11-24",
+    "peak_day_orders": 1166,
+    "peak_day_event": "Black Friday",
+    "median_daily_orders_2018": 225.0,
+    "unreliable_months": [
+      "2016-09-01",
+      "2016-10-01",
+      "2016-11-01",
+      "2016-12-01",
+      "2018-09-01",
+      "2018-10-01"
+    ],
+    "pareto": {
+      "categories": 74,
+      "categories_for_80pct_gmv": 18,
+      "share_of_categories_for_80pct_gmv": 0.24324324324324326,
+      "gmv_share_of_top_20pct_categories": 0.7644325272559898,
+      "top_category": "health_beauty",
+      "top_category_share": 0.09131855139494913,
+      "top5_share": 0.3928135626438014
+    },
+    "figures": [
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/monthly_gmv.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/daily_orders.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/gmv_mom_growth.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/category_contribution.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/category_pareto.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/regional_contribution.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/payment_mix.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/order_status.png"
+    ],
+    "display": {
+      "gmv": "R$ 15.683.707",
+      "aov": "R$ 160,18"
+    }
+  },
+  "customers": {
+    "customers": 94990,
+    "repeat_customers": 2887,
+    "repeat_rate": 0.030392672912938203,
+    "repeat_rate_customers_observed_180d": 0.04021169511752192,
+    "customers_observed_180d": 57819,
+    "share_of_gmv_from_repeat": 0.056555779325239836,
+    "avg_orders_per_customer": 1.0338561953889882,
+    "median_days_to_second_purchase": 28.184375,
+    "p25_days_to_second_purchase": 0.001400462962962963,
+    "p75_days_to_second_purchase": 125.0178587962963,
+    "share_second_purchase_same_day": 0.3103567717353654,
+    "avg_observed_gmv": 165.65281155911146,
+    "median_recency_days": 222.0,
+    "figures": [
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/purchase_frequency.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/time_to_second_purchase.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/customer_acquisition.png"
+    ]
+  },
+  "segmentation": {
+    "segments": [
+      {
+        "segment": "Champions",
+        "customers": 1507,
+        "observed_gmv": 548037.52,
+        "avg_order_value": 169.50383009447972,
+        "avg_orders": 2.159256801592568,
+        "avg_recency_days": 133.83941605839416,
+        "median_spend": 270.52,
+        "customer_share": 0.01586482787661859,
+        "gmv_share": 0.034828405587657915
+      },
+      {
+        "segment": "Loyal Repeat",
+        "customers": 339,
+        "observed_gmv": 33246.57,
+        "avg_order_value": 48.638893805309735,
+        "avg_orders": 2.0206489675516224,
+        "avg_recency_days": 134.12094395280235,
+        "median_spend": 100.44,
+        "customer_share": 0.003568796715443731,
+        "gmv_share": 0.0021128572079489377
+      },
+      {
+        "segment": "At-Risk Repeat",
+        "customers": 1041,
+        "observed_gmv": 308641.49,
+        "avg_order_value": 143.0759702209414,
+        "avg_orders": 2.0787704130643614,
+        "avg_recency_days": 385.0662824207493,
+        "median_spend": 210.56,
+        "customer_share": 0.010959048320875882,
+        "gmv_share": 0.01961451652963298
+      },
+      {
+        "segment": "Promising New",
+        "customers": 36609,
+        "observed_gmv": 6027923.17,
+        "avg_order_value": 164.6568649785572,
+        "avg_orders": 1.0,
+        "avg_recency_days": 93.12237427954875,
+        "median_spend": 108.25,
+        "customer_share": 0.38539846299610486,
+        "gmv_share": 0.38308135000684007
+      },
+      {
+        "segment": "High-Value Lapsed",
+        "customers": 21125,
+        "observed_gmv": 6325373.56,
+        "avg_order_value": 299.4259673372781,
+        "avg_orders": 1.0,
+        "avg_recency_days": 338.90963313609467,
+        "median_spend": 207.32,
+        "customer_share": 0.22239183071902305,
+        "gmv_share": 0.4019846594465423
+      },
+      {
+        "segment": "One-Time Purchasers",
+        "customers": 11283,
+        "observed_gmv": 812907.91,
+        "avg_order_value": 72.04714260391741,
+        "avg_orders": 1.0,
+        "avg_recency_days": 222.3031995036781,
+        "median_spend": 68.11,
+        "customer_share": 0.11878092430782188,
+        "gmv_share": 0.05166121909845756
+      },
+      {
+        "segment": "Inactive",
+        "customers": 23086,
+        "observed_gmv": 1679230.35,
+        "avg_order_value": 72.73803820497271,
+        "avg_orders": 1.0,
+        "avg_recency_days": 398.5510699125011,
+        "median_spend": 70.17500000000001,
+        "customer_share": 0.24303610906411202,
+        "gmv_share": 0.10671699212292027
+      }
+    ],
+    "largest_value_segment": "High-Value Lapsed",
+    "largest_value_segment_gmv_share": 0.4019846594465423,
+    "frequency_one_share": 0.9696073270870618,
+    "kmeans": {
+      "best_k": 2,
+      "best_silhouette": 0.4218759168589453,
+      "adjusted_rand_index_vs_rfm_segments": 0.09532455153151505
+    }
+  },
+  "cohorts": {
+    "cohorts": 20,
+    "censored_cells": 190,
+    "observable_cells": 210,
+    "weighted_retention": {
+      "month_1": 0.004825513063918272,
+      "month_3": 0.002586477165848051,
+      "month_6": 0.0022897917887001436,
+      "month_12": 0.0017781425249623855
+    },
+    "cumulative_repeat_rate_by_month_6_weighted": 0.032784848323481906,
+    "largest_cohort": "2017-11-01",
+    "largest_cohort_size": 7190,
+    "cohorts_with_6m_observed": 14,
+    "figures": [
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/cohort_retention_heatmap.png"
+    ]
+  },
+  "sellers": {
+    "active_sellers": 3068,
+    "rankable_sellers": 614,
+    "rankable_share_of_gmv": 0.7700905691634986,
+    "top_10pct_sellers_gmv_share": 0.6683843369287584,
+    "marketplace_late_rate": 0.06788769580990195,
+    "sellers_with_significantly_elevated_late_rate": 80,
+    "elevated_sellers_attributable_orders": 16834,
+    "elevated_sellers_late_orders": 2016,
+    "elevated_sellers_avg_review": 3.936087803331135,
+    "bottom_decile_avg_review": 3.6157886459159116,
+    "top_decile_avg_review": 4.5154199317610795,
+    "weight_sensitivity_min_spearman": 0.9729158534573109,
+    "figures": [
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/seller_distributions.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/seller_concentration.png"
+    ]
+  },
+  "logistics": {
+    "stage_medians_days": {
+      "Promised (estimated) window (days)": 24.0,
+      "Total purchase -> delivery (days)": 10.21,
+      "Approval -> carrier (days)": 1.84,
+      "Purchase -> approval (days)": 0.01,
+      "Carrier -> customer (days)": 7.1
+    },
+    "worst_state_late_rate": {
+      "state": "CE",
+      "late_rate": 0.13825608798114689,
+      "orders": 1316
+    },
+    "best_state_late_rate": {
+      "state": "PR",
+      "late_rate": 0.0405873954721599,
+      "orders": 4963
+    },
+    "region_late_rates": [
+      {
+        "region": "Center-West",
+        "orders": 5713.0,
+        "late_rate": 0.06538345291805027,
+        "avg_delivery_days": 15.009864629526172
+      },
+      {
+        "region": "North",
+        "orders": 1828.0,
+        "late_rate": 0.08619595946416128,
+        "avg_delivery_days": 22.605680263300854
+      },
+      {
+        "region": "Northeast",
+        "orders": 9272.0,
+        "late_rate": 0.12759671253109117,
+        "avg_delivery_days": 19.98849157637033
+      },
+      {
+        "region": "South",
+        "orders": 13949.0,
+        "late_rate": 0.059216101886145754,
+        "avg_delivery_days": 14.02086593619152
+      },
+      {
+        "region": "Southeast",
+        "orders": 67148.0,
+        "late_rate": 0.06141076696378301,
+        "avg_delivery_days": 10.738879982915838
+      }
+    ],
+    "worst_category_late_rate": {
+      "category": "office_furniture",
+      "late_rate": 0.08092948717948718,
+      "delivered_orders": 1248
+    },
+    "distance_decile_1_late_rate": 0.04241094745638776,
+    "distance_decile_10_late_rate": 0.11711241119933138,
+    "distance_decile_10_min_km": 1456.6,
+    "peak_late_month": "2018-03-01",
+    "peak_late_rate": 0.18963301442239042,
+    "avg_review_on_time_or_early": 4.290386055923885,
+    "avg_review_15plus_days_late": 1.7235955056179775,
+    "share_1_2_star_15plus_days_late": 0.7835205992509363,
+    "figures": [
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/late_rate_trend.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/late_rate_by_distance.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/review_by_delivery_bucket.png"
+    ]
+  },
+  "statistics": {
+    "h1": {
+      "question": "Do orders delivered after the promised date receive different review scores than on-time orders?",
+      "h0": "Review-score distributions are identical for late and on-time delivered orders.",
+      "h1": "The distributions differ (two-sided).",
+      "inclusion": "Delivered orders (late or on time) purchased 2017-01-01..2018-08-31 with a primary review. Late = delivered calendar date after the estimated delivery date.",
+      "n_late": 6378,
+      "n_on_time": 89182,
+      "mean_late": 2.270617748510505,
+      "mean_on_time": 4.291157408445651,
+      "median_late": 1.0,
+      "median_on_time": 5.0,
+      "score_distribution_late": [
+        0.5376,
+        0.0865,
+        0.1088,
+        0.1016,
+        0.1654
+      ],
+      "score_distribution_on_time": [
+        0.066,
+        0.0265,
+        0.0807,
+        0.204,
+        0.6228
+      ],
+      "test": "Mann-Whitney U (ordinal outcome, no normality assumption); chi-square test of independence on the 2x5 table; Welch t-test on means as a secondary descriptive check",
+      "assumptions": "Independent orders (a customer can contribute several orders - minor dependence); ordinal scale treated by ranks; heavy ties handled by tie-corrected normal approximation.",
+      "mann_whitney_u": 102901001.5,
+      "p_value": 0.0,
+      "cliffs_delta": -0.6381839111072162,
+      "cliffs_delta_ci95": [
+        -0.6496011701654856,
+        -0.6254172171386443
+      ],
+      "chi2": 16766.152466156065,
+      "chi2_dof": 4,
+      "chi2_p_value": 0.0,
+      "cramers_v": 0.4188694003774725,
+      "mean_difference": {
+        "mean_diff": -2.020539659935146,
+        "ci_low": -2.0598364388152834,
+        "ci_high": -1.9812428810550085,
+        "welch_t": -100.7940758663757,
+        "p_value": 0.0
+      },
+      "share_1_2_star_late": 0.6241768579492004,
+      "share_1_2_star_on_time": 0.0924738175865085,
+      "share_1_2_star_diff_ci95": [
+        0.5195922232567685,
+        0.5436606955261772
+      ],
+      "holm_adjusted_p_values": {
+        "mann_whitney": 0.0,
+        "chi2": 0.0,
+        "welch_t": 0.0
+      },
+      "practical_significance": "Large: Cliff's delta beyond |0.47| is conventionally 'large'. Late orders are several times more likely to receive a 1-2 star review.",
+      "confounders": "Late orders differ in region, distance, category and season (e.g. Feb-Mar 2018 delivery problems); H2 adjusts for observable factors.",
+      "limitations": "Observational; reviews are only observed for customers who answered the survey; lateness is relative to a promise that itself varies by route."
+    },
+    "h2": {
+      "question": "Is longer purchase-to-delivery time associated with lower review scores, after accounting for observable order, regional, category and seller factors?",
+      "h0": "No association between delivery duration and review score (coefficient = 0).",
+      "h1": "Non-zero association.",
+      "inclusion": "Same population as H1 with non-null delivery duration and region.",
+      "n": 95560,
+      "spearman_rho": -0.2344471198385263,
+      "spearman_ci95": [
+        -0.24051168815820562,
+        -0.2283642479500979
+      ],
+      "spearman_p_value": 0.0,
+      "ordinal_logit": {
+        "model": "Proportional-odds logistic regression: review_score ~ delivery_days + controls",
+        "controls": "log_order_value + freight_share + multi_item + multi_seller + log_seller_orders + C(customer_region) + C(seller_region) + C(category_group)",
+        "odds_ratio_per_day": 0.9222599086940765,
+        "odds_ratio_per_day_ci95": [
+          0.9207079215630607,
+          0.9238145119251586
+        ],
+        "odds_ratio_per_week": 0.5675097270272782,
+        "odds_ratio_per_week_ci95": [
+          0.5608583089146629,
+          0.5742400266723691
+        ],
+        "interpretation": "Odds ratio < 1: each extra day lowers the odds of a higher review category."
+      },
+      "ols_hc3": {
+        "unadjusted_coef_per_day": -0.045466934409661486,
+        "adjusted_coef_per_day": -0.050014000352499005,
+        "adjusted_ci95": [
+          -0.05206610541349023,
+          -0.04796189529150778
+        ],
+        "adjusted_r2": 0.1481837577596905,
+        "p_value": 0.0
+      },
+      "lateness_beyond_duration": {
+        "ols_late_coef": -1.5158322333884433,
+        "ols_late_ci95": [
+          -1.5707039292938791,
+          -1.4609605374830075
+        ],
+        "ols_delivery_days_coef_with_late": -0.02310415460516973,
+        "logit_low_review_late_odds_ratio": 8.01773424636719,
+        "logit_low_review_late_or_ci95": [
+          7.399575278776219,
+          8.687534084523957
+        ],
+        "interpretation": "Holding duration and controls fixed, missing the promised date carries a large additional association with low reviews - expectations matter, not only speed."
+      },
+      "assumptions": "Proportional odds assumed for the ordinal model (checked indirectly with the binary low-review logit); HC3 robust SEs for OLS; linear effect of days.",
+      "practical_significance": "The adjusted association is modest per day but cumulative: a week of extra delivery time shifts reviews substantially, and lateness relative to promise dominates.",
+      "confounders": "Unobserved: product quality, seller communication, carrier, customer expectations, item condition on arrival.",
+      "limitations": "Observational associations only; reviews may be written before/after delivery for some orders; only customers who responded are included."
+    },
+    "h3": {
+      "question": "Do customers who come back within 180 days have a different FIRST-order experience than customers who do not?",
+      "design": "Customers with a first purchase 2017-01-01..2018-02-28, so every customer has >= 6 months of follow-up before 2018-08-31. Outcome measured in a FIXED 180-day window (second purchase 1-180 days after the first) to remove time-at-risk / observation-window bias. Lifetime spend comparisons are deliberately NOT used as evidence because repeat buyers mechanically have higher lifetime spend.",
+      "h0": "First-order characteristics are identically distributed for 180-day repeaters and non-repeaters.",
+      "h1": "They differ (two-sided).",
+      "n_customers": 56337,
+      "n_repeat_180d": 1068,
+      "repeat_180d_rate": 0.018957345971563982,
+      "tests": {
+        "first_order_review_score": {
+          "n_repeat": 1063,
+          "n_one_time": 54815,
+          "median_repeat": 5.0,
+          "median_one_time": 5.0,
+          "mean_repeat": 4.210724365004704,
+          "mean_one_time": 4.084538903584785,
+          "test": "Mann-Whitney U",
+          "p_value": 0.001090018190463813,
+          "cliffs_delta": 0.05235678137074262,
+          "cliffs_delta_ci95": [
+            0.014208344308560756,
+            0.07982421448730011
+          ],
+          "holm_p_value": 0.003270054571391439,
+          "significant_after_holm": true
+        },
+        "first_order_value": {
+          "n_repeat": 1068,
+          "n_one_time": 55269,
+          "median_repeat": 105.28,
+          "median_one_time": 103.86,
+          "mean_repeat": 150.3939794007491,
+          "mean_one_time": 158.30165119687345,
+          "test": "Mann-Whitney U",
+          "p_value": 0.7233843298881955,
+          "cliffs_delta": -0.006313113601755571,
+          "cliffs_delta_ci95": [
+            -0.02873546816479396,
+            0.04278670880149816
+          ],
+          "holm_p_value": 0.7233843298881955,
+          "significant_after_holm": false
+        },
+        "first_order_delivery_days": {
+          "n_repeat": 1051,
+          "n_one_time": 54176,
+          "median_repeat": 10.564421296296297,
+          "median_one_time": 11.363721064814815,
+          "mean_repeat": 12.387348887303098,
+          "mean_one_time": 13.638138097315881,
+          "test": "Mann-Whitney U",
+          "p_value": 0.0002052631965325784,
+          "cliffs_delta": -0.06675362409046481,
+          "cliffs_delta_ci95": [
+            -0.1113857373929591,
+            -0.03465199809705043
+          ],
+          "holm_p_value": 0.0008210527861303136,
+          "significant_after_holm": true
+        },
+        "first_order_late": {
+          "n_repeat": 1051,
+          "n_one_time": 54176,
+          "late_rate_repeat": 0.05137963843958135,
+          "late_rate_one_time": 0.06669004725339633,
+          "test": "Two-proportion z-test",
+          "p_value": 0.048325799390698386,
+          "risk_difference_ci95": [
+            -0.027290449567217823,
+            -0.00011236623616973224
+          ],
+          "holm_p_value": 0.09665159878139677,
+          "significant_after_holm": false
+        }
+      },
+      "multiple_comparisons": "Holm-Bonferroni across the 4 tests in this family.",
+      "logit_repeat_on_first_order": {
+        "Intercept": {
+          "odds_ratio": 0.016302342050339147,
+          "ci_low": 0.010501195358748003,
+          "ci_high": 0.02530820037595621,
+          "p_value": 3.681150511271788e-75
+        },
+        "first_order_review_score": {
+          "odds_ratio": 1.0619717883960598,
+          "ci_low": 1.0056434086426578,
+          "ci_high": 1.1214552491039784,
+          "p_value": 0.030591513748444866
+        },
+        "first_late": {
+          "odds_ratio": 0.8784949384967182,
+          "ci_low": 0.6526396629368193,
+          "ci_high": 1.1825106575526416,
+          "p_value": 0.3929040060273229
+        },
+        "log_first_value": {
+          "odds_ratio": 0.9858761167024463,
+          "ci_low": 0.9131503944602338,
+          "ci_high": 1.0643939085837217,
+          "p_value": 0.715991583253572
+        }
+      },
+      "logit_n": 54818,
+      "practical_significance": "Absolute repeat rates are very low (~1-2% in 180 days) so even significant differences translate into small absolute numbers of customers.",
+      "confounders": "Category mix (some categories are naturally re-purchased), region, seasonality of first purchase, marketing exposure (unobserved).",
+      "limitations": "Repeat purchases may happen through other channels or other marketplaces; customer_unique_id may not capture all identities; low event count."
+    },
+    "power_examples": [
+      {
+        "baseline": 0.018957345971563982,
+        "target": 0.020853080568720383,
+        "relative_lift": 0.1,
+        "alpha": 0.05,
+        "power": 0.8,
+        "cohens_h": 0.013576307503162022,
+        "n_control": 85168,
+        "n_treatment": 85168,
+        "label": "HYPOTHETICAL experiment design - the historical dataset contains no randomized experiments."
+      },
+      {
+        "baseline": 0.018957345971563982,
+        "target": 0.023696682464454978,
+        "relative_lift": 0.25,
+        "alpha": 0.05,
+        "power": 0.8,
+        "cohens_h": 0.03285470700501053,
+        "n_control": 14543,
+        "n_treatment": 14543,
+        "label": "HYPOTHETICAL experiment design - the historical dataset contains no randomized experiments."
+      },
+      {
+        "baseline": 0.018957345971563982,
+        "target": 0.028436018957345974,
+        "relative_lift": 0.5,
+        "alpha": 0.05,
+        "power": 0.8,
+        "cohens_h": 0.06262993462315825,
+        "n_control": 4002,
+        "n_treatment": 4002,
+        "label": "HYPOTHETICAL experiment design - the historical dataset contains no randomized experiments."
+      }
+    ],
+    "figures": [
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/h1_review_distribution.png",
+      "/Users/vanshtalreja/CommerceIQ/reports/figures/h2_review_by_duration.png"
+    ]
+  },
+  "generated_at": "2026-12-09T05:00:49.251479+00:00",
+  "timings_seconds": {
+    "revenue": 1.9,
+    "customers": 1.53,
+    "segmentation": 24.06,
+    "cohorts": 0.2,
+    "sellers": 0.25,
+    "logistics": 0.89,
+    "statistics": 45.58
+  }
+}

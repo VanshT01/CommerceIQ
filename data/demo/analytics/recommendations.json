@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R1",
+    "area": "Logistics / CX",
+    "priority": 1,
+    "business_problem": "Late deliveries are strongly associated with poor reviews.",
+    "supporting_metric": "Mean review 2.27 for late vs 4.29 for on-time orders; 62.4% of late orders get 1-2 stars vs 9.2%. Cliff's delta -0.64 (95% CI -0.65 to -0.63).",
+    "sample_size": "6,378 late and 89,182 on-time reviewed orders (2017-01..2018-08).",
+    "baseline": "On-time delivered orders.",
+    "suggested_action": "Treat promise-date reliability as a satisfaction KPI: set realistic estimated dates on routes that are often late, and send a proactive delay message when an order is at risk.",
+    "potential_impact": "Fewer 1-2 star reviews. Size the benefit with a controlled test of proactive messaging.",
+    "evidence_limitations": "Observational association; H2 shows it persists after observable controls but causality is not proven."
+  },
+  {
+    "id": "R2",
+    "area": "Marketplace / Sellers",
+    "priority": 1,
+    "business_problem": "A small set of high-volume sellers has late-delivery rates that are well above the marketplace rate.",
+    "supporting_metric": "80 ranked sellers have a 95% Wilson lower bound on their late rate above the marketplace rate of 6.8%; together they account for 2,016 late orders out of 16,834 attributable deliveries.",
+    "sample_size": "Sellers with >= 30 attributable (single-seller) delivered orders; 614 ranked.",
+    "baseline": "Marketplace late-delivery rate over the same window.",
+    "suggested_action": "Review these sellers' dispatch SLAs, use their history to adjust promised delivery windows, and run a seller-improvement programme with monthly scorecard reviews.",
+    "potential_impact": "Lower late rate where volume is concentrated. Impact depends on how much of the lateness the seller controls versus the carrier.",
+    "evidence_limitations": "Lateness may come from carriers or routes rather than seller behaviour. Multi-seller orders are excluded from attribution."
+  },
+  {
+    "id": "R3",
+    "area": "Category management",
+    "priority": 2,
+    "business_problem": "Several high-volume categories have below-average customer satisfaction.",
+    "supporting_metric": "Categories with >= 1,000 orders and an average review below 4.02: Bed Bath Table (3.97, late 7.4%), Telephony (4.01, late 7.1%), Office Furniture (3.63, late 8.1%), Unknown (3.93, late 7.3%).",
+    "sample_size": "16,270 orders across the listed categories.",
+    "baseline": "Marketplace average review 4.12.",
+    "suggested_action": "Investigate drivers per category (delivery, product quality, listing accuracy) using review text and returns data. Prioritise by GMV.",
+    "potential_impact": "The listed categories represent 13.9% of GMV, so better satisfaction there affects many customers.",
+    "evidence_limitations": "Category review averages mix product and delivery effects. Review text is not analysed here."
+  },
+  {
+    "id": "R4",
+    "area": "Logistics",
+    "priority": 2,
+    "business_problem": "Some states have delivery lateness well above the marketplace average.",
+    "supporting_metric": "States with late rate > 1.5x the marketplace rate: MA (17.5%, 21.5 days), CE (13.8%, 21.2 days), BA (12.2%, 19.3 days), RJ (12.1%, 15.3 days).",
+    "sample_size": "18,043 valid orders in those states.",
+    "baseline": "Marketplace late rate 6.8%.",
+    "suggested_action": "Recalibrate estimated delivery dates for these destinations and evaluate regional carrier or fulfilment partners. Most sellers are in SP, so distance is a structural driver.",
+    "potential_impact": "More reliable delivery promises for customers in under-served regions.",
+    "evidence_limitations": "Straight-line distance is only a proxy for route difficulty. State aggregates hide variation within each state."
+  },
+  {
+    "id": "R5",
+    "area": "CRM / Marketing",
+    "priority": 2,
+    "business_problem": "Repeat purchasing is rare, and many high-spending one-time customers have gone quiet.",
+    "supporting_metric": "Only 3.0% of customers placed more than one order. The 'High-Value Lapsed' segment holds 21,125 customers (22.2%) and 40.2% of observed GMV. Median time to a second purchase is 28 days.",
+    "sample_size": "94,990 customers with valid orders in the analysis window.",
+    "baseline": "All customers.",
+    "suggested_action": "Pilot a targeted reactivation campaign for High-Value Lapsed customers, with a randomized holdout group to measure lift (see the power calculator for sample sizes).",
+    "potential_impact": "Scenario only: if a campaign moved the 180-day repeat rate of this segment by +1 percentage point at the segment's average order value (R$ 299), incremental GMV would be about R$ 63.254. This is an assumption, not an observed effect.",
+    "evidence_limitations": "No campaign or marketing data is available, so the lift is unknown. Repeat purchases on other channels are not observed."
+  },
+  {
+    "id": "R6",
+    "area": "Operations planning",
+    "priority": 3,
+    "business_problem": "Daily demand has strong weekday patterns and event spikes that capacity plans should anticipate.",
+    "supporting_metric": "Selected model hgb_direct backtest WAPE 24.3% vs seasonal-naive 29.2%. Forecast peak 221 orders on 2018-09-18 (80% interval 165-329).",
+    "sample_size": "608 days of history, 9 rolling backtest origins.",
+    "baseline": "Seasonal-naive (same weekday last week) forecast.",
+    "suggested_action": "Use the forecast and its interval for weekly staffing and carrier capacity planning, and plan separate surge capacity for Black-Friday-type events.",
+    "potential_impact": "Fewer capacity shortfalls during demand peaks. Value depends on current planning accuracy, which is not observed.",
+    "evidence_limitations": "Forecast accuracy is about \u00b124% per day (WAPE). Only one Black Friday is in the history. The Sep-2018 forecast cannot be validated."
+  },
+  {
+    "id": "R7",
+    "area": "Data science",
+    "priority": 3,
+    "business_problem": "Late-delivery risk can be ranked only modestly at approval time, and the right threshold depends on the current late rate.",
+    "supporting_metric": "Test PR-AUC 0.076 vs base rate 0.044; ROC-AUC 0.675. Under the hypothetical cost model the validation-chosen threshold costs 0.064 vs 0.044 with no intervention on the test period, because lateness fell from 12.9% (validation) to 4.4% (test).",
+    "sample_size": "32,150 test orders.",
+    "baseline": "Dummy (prior) classifier.",
+    "suggested_action": "Use the score only for low-cost actions (proactive messaging), monitor drift monthly, and add carrier and tracking events before using it for costly interventions.",
+    "potential_impact": "Gives a way to focus attention on risky orders. Not yet strong enough to automate costly decisions.",
+    "evidence_limitations": "Strong temporal drift. Carrier data is missing. The costs are hypothetical."
+  }
+]

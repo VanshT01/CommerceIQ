@@ -1,0 +1,264 @@
+{
+  "h1": {
+    "question": "Do orders delivered after the promised date receive different review scores than on-time orders?",
+    "h0": "Review-score distributions are identical for late and on-time delivered orders.",
+    "h1": "The distributions differ (two-sided).",
+    "inclusion": "Delivered orders (late or on time) purchased 2017-01-01..2018-08-31 with a primary review. Late = delivered calendar date after the estimated delivery date.",
+    "n_late": 6378,
+    "n_on_time": 89182,
+    "mean_late": 2.270617748510505,
+    "mean_on_time": 4.291157408445651,
+    "median_late": 1.0,
+    "median_on_time": 5.0,
+    "score_distribution_late": [
+      0.5376,
+      0.0865,
+      0.1088,
+      0.1016,
+      0.1654
+    ],
+    "score_distribution_on_time": [
+      0.066,
+      0.0265,
+      0.0807,
+      0.204,
+      0.6228
+    ],
+    "test": "Mann-Whitney U (ordinal outcome, no normality assumption); chi-square test of independence on the 2x5 table; Welch t-test on means as a secondary descriptive check",
+    "assumptions": "Independent orders (a customer can contribute several orders - minor dependence); ordinal scale treated by ranks; heavy ties handled by tie-corrected normal approximation.",
+    "mann_whitney_u": 102901001.5,
+    "p_value": 0.0,
+    "cliffs_delta": -0.6381839111072162,
+    "cliffs_delta_ci95": [
+      -0.6496011701654856,
+      -0.6254172171386443
+    ],
+    "chi2": 16766.152466156065,
+    "chi2_dof": 4,
+    "chi2_p_value": 0.0,
+    "cramers_v": 0.4188694003774725,
+    "mean_difference": {
+      "mean_diff": -2.020539659935146,
+      "ci_low": -2.0598364388152834,
+      "ci_high": -1.9812428810550085,
+      "welch_t": -100.7940758663757,
+      "p_value": 0.0
+    },
+    "share_1_2_star_late": 0.6241768579492004,
+    "share_1_2_star_on_time": 0.0924738175865085,
+    "share_1_2_star_diff_ci95": [
+      0.5195922232567685,
+      0.5436606955261772
+    ],
+    "holm_adjusted_p_values": {
+      "mann_whitney": 0.0,
+      "chi2": 0.0,
+      "welch_t": 0.0
+    },
+    "practical_significance": "Large: Cliff's delta beyond |0.47| is conventionally 'large'. Late orders are several times more likely to receive a 1-2 star review.",
+    "confounders": "Late orders differ in region, distance, category and season (e.g. Feb-Mar 2018 delivery problems); H2 adjusts for observable factors.",
+    "limitations": "Observational; reviews are only observed for customers who answered the survey; lateness is relative to a promise that itself varies by route."
+  },
+  "h2": {
+    "question": "Is longer purchase-to-delivery time associated with lower review scores, after accounting for observable order, regional, category and seller factors?",
+    "h0": "No association between delivery duration and review score (coefficient = 0).",
+    "h1": "Non-zero association.",
+    "inclusion": "Same population as H1 with non-null delivery duration and region.",
+    "n": 95560,
+    "spearman_rho": -0.2344471198385263,
+    "spearman_ci95": [
+      -0.24051168815820562,
+      -0.2283642479500979
+    ],
+    "spearman_p_value": 0.0,
+    "ordinal_logit": {
+      "model": "Proportional-odds logistic regression: review_score ~ delivery_days + controls",
+      "controls": "log_order_value + freight_share + multi_item + multi_seller + log_seller_orders + C(customer_region) + C(seller_region) + C(category_group)",
+      "odds_ratio_per_day": 0.9222599086940765,
+      "odds_ratio_per_day_ci95": [
+        0.9207079215630607,
+        0.9238145119251586
+      ],
+      "odds_ratio_per_week": 0.5675097270272782,
+      "odds_ratio_per_week_ci95": [
+        0.5608583089146629,
+        0.5742400266723691
+      ],
+      "interpretation": "Odds ratio < 1: each extra day lowers the odds of a higher review category."
+    },
+    "ols_hc3": {
+      "unadjusted_coef_per_day": -0.045466934409661486,
+      "adjusted_coef_per_day": -0.050014000352499005,
+      "adjusted_ci95": [
+        -0.05206610541349023,
+        -0.04796189529150778
+      ],
+      "adjusted_r2": 0.1481837577596905,
+      "p_value": 0.0
+    },
+    "lateness_beyond_duration": {
+      "ols_late_coef": -1.5158322333884433,
+      "ols_late_ci95": [
+        -1.5707039292938791,
+        -1.4609605374830075
+      ],
+      "ols_delivery_days_coef_with_late": -0.02310415460516973,
+      "logit_low_review_late_odds_ratio": 8.01773424636719,
+      "logit_low_review_late_or_ci95": [
+        7.399575278776219,
+        8.687534084523957
+      ],
+      "interpretation": "Holding duration and controls fixed, missing the promised date carries a large additional association with low reviews - expectations matter, not only speed."
+    },
+    "assumptions": "Proportional odds assumed for the ordinal model (checked indirectly with the binary low-review logit); HC3 robust SEs for OLS; linear effect of days.",
+    "practical_significance": "The adjusted association is modest per day but cumulative: a week of extra delivery time shifts reviews substantially, and lateness relative to promise dominates.",
+    "confounders": "Unobserved: product quality, seller communication, carrier, customer expectations, item condition on arrival.",
+    "limitations": "Observational associations only; reviews may be written before/after delivery for some orders; only customers who responded are included."
+  },
+  "h3": {
+    "question": "Do customers who come back within 180 days have a different FIRST-order experience than customers who do not?",
+    "design": "Customers with a first purchase 2017-01-01..2018-02-28, so every customer has >= 6 months of follow-up before 2018-08-31. Outcome measured in a FIXED 180-day window (second purchase 1-180 days after the first) to remove time-at-risk / observation-window bias. Lifetime spend comparisons are deliberately NOT used as evidence because repeat buyers mechanically have higher lifetime spend.",
+    "h0": "First-order characteristics are identically distributed for 180-day repeaters and non-repeaters.",
+    "h1": "They differ (two-sided).",
+    "n_customers": 56337,
+    "n_repeat_180d": 1068,
+    "repeat_180d_rate": 0.018957345971563982,
+    "tests": {
+      "first_order_review_score": {
+        "n_repeat": 1063,
+        "n_one_time": 54815,
+        "median_repeat": 5.0,
+        "median_one_time": 5.0,
+        "mean_repeat": 4.210724365004704,
+        "mean_one_time": 4.084538903584785,
+        "test": "Mann-Whitney U",
+        "p_value": 0.001090018190463813,
+        "cliffs_delta": 0.05235678137074262,
+        "cliffs_delta_ci95": [
+          0.014208344308560756,
+          0.07982421448730011
+        ],
+        "holm_p_value": 0.003270054571391439,
+        "significant_after_holm": true
+      },
+      "first_order_value": {
+        "n_repeat": 1068,
+        "n_one_time": 55269,
+        "median_repeat": 105.28,
+        "median_one_time": 103.86,
+        "mean_repeat": 150.3939794007491,
+        "mean_one_time": 158.30165119687345,
+        "test": "Mann-Whitney U",
+        "p_value": 0.7233843298881955,
+        "cliffs_delta": -0.006313113601755571,
+        "cliffs_delta_ci95": [
+          -0.02873546816479396,
+          0.04278670880149816
+        ],
+        "holm_p_value": 0.7233843298881955,
+        "significant_after_holm": false
+      },
+      "first_order_delivery_days": {
+        "n_repeat": 1051,
+        "n_one_time": 54176,
+        "median_repeat": 10.564421296296297,
+        "median_one_time": 11.363721064814815,
+        "mean_repeat": 12.387348887303098,
+        "mean_one_time": 13.638138097315881,
+        "test": "Mann-Whitney U",
+        "p_value": 0.0002052631965325784,
+        "cliffs_delta": -0.06675362409046481,
+        "cliffs_delta_ci95": [
+          -0.1113857373929591,
+          -0.03465199809705043
+        ],
+        "holm_p_value": 0.0008210527861303136,
+        "significant_after_holm": true
+      },
+      "first_order_late": {
+        "n_repeat": 1051,
+        "n_one_time": 54176,
+        "late_rate_repeat": 0.05137963843958135,
+        "late_rate_one_time": 0.06669004725339633,
+        "test": "Two-proportion z-test",
+        "p_value": 0.048325799390698386,
+        "risk_difference_ci95": [
+          -0.027290449567217823,
+          -0.00011236623616973224
+        ],
+        "holm_p_value": 0.09665159878139677,
+        "significant_after_holm": false
+      }
+    },
+    "multiple_comparisons": "Holm-Bonferroni across the 4 tests in this family.",
+    "logit_repeat_on_first_order": {
+      "Intercept": {
+        "odds_ratio": 0.016302342050339147,
+        "ci_low": 0.010501195358748003,
+        "ci_high": 0.02530820037595621,
+        "p_value": 3.681150511271788e-75
+      },
+      "first_order_review_score": {
+        "odds_ratio": 1.0619717883960598,
+        "ci_low": 1.0056434086426578,
+        "ci_high": 1.1214552491039784,
+        "p_value": 0.030591513748444866
+      },
+      "first_late": {
+        "odds_ratio": 0.8784949384967182,
+        "ci_low": 0.6526396629368193,
+        "ci_high": 1.1825106575526416,
+        "p_value": 0.3929040060273229
+      },
+      "log_first_value": {
+        "odds_ratio": 0.9858761167024463,
+        "ci_low": 0.9131503944602338,
+        "ci_high": 1.0643939085837217,
+        "p_value": 0.715991583253572
+      }
+    },
+    "logit_n": 54818,
+    "practical_significance": "Absolute repeat rates are very low (~1-2% in 180 days) so even significant differences translate into small absolute numbers of customers.",
+    "confounders": "Category mix (some categories are naturally re-purchased), region, seasonality of first purchase, marketing exposure (unobserved).",
+    "limitations": "Repeat purchases may happen through other channels or other marketplaces; customer_unique_id may not capture all identities; low event count."
+  },
+  "power_examples": [
+    {
+      "baseline": 0.018957345971563982,
+      "target": 0.020853080568720383,
+      "relative_lift": 0.1,
+      "alpha": 0.05,
+      "power": 0.8,
+      "cohens_h": 0.013576307503162022,
+      "n_control": 85168,
+      "n_treatment": 85168,
+      "label": "HYPOTHETICAL experiment design - the historical dataset contains no randomized experiments."
+    },
+    {
+      "baseline": 0.018957345971563982,
+      "target": 0.023696682464454978,
+      "relative_lift": 0.25,
+      "alpha": 0.05,
+      "power": 0.8,
+      "cohens_h": 0.03285470700501053,
+      "n_control": 14543,
+      "n_treatment": 14543,
+      "label": "HYPOTHETICAL experiment design - the historical dataset contains no randomized experiments."
+    },
+    {
+      "baseline": 0.018957345971563982,
+      "target": 0.028436018957345974,
+      "relative_lift": 0.5,
+      "alpha": 0.05,
+      "power": 0.8,
+      "cohens_h": 0.06262993462315825,
+      "n_control": 4002,
+      "n_treatment": 4002,
+      "label": "HYPOTHETICAL experiment design - the historical dataset contains no randomized experiments."
+    }
+  ],
+  "figures": [
+    "/Users/vanshtalreja/CommerceIQ/reports/figures/h1_review_distribution.png",
+    "/Users/vanshtalreja/CommerceIQ/reports/figures/h2_review_by_duration.png"
+  ]
+}
