@@ -325,7 +325,7 @@
       "reject_reasons": {},
       "flags": {
         "points_outside_brazil_bbox": 31,
-        "exact_duplicate_rows": 0,
+        "exact_duplicate_rows": 261831,
         "duplicate_primary_keys": 0
       }
     },

@@ -1,27 +1,38 @@
-# CommerceIQ — Project Status
+# CommerceIQ: Project Status
 
-Living progress log. Every item marked **Verified** was executed in this workspace and its output inspected.
+Every item marked **Verified** was executed in this workspace and its output inspected.
+Machine: Apple M2, 8 GB RAM, 8 CPUs, macOS; Docker; PostgreSQL 16; Python 3.11.
 
 | Milestone | Status | Evidence |
 |---|---|---|
-| M1 Environment & source data | Verified | Python 3.11 venv, Docker 28, Postgres 16 container; Olist dataset downloaded via KaggleHub (anonymous), checksums in `data/raw/olist/_manifest.json` |
-| M2 Ingestion & warehouse | Verified | `python -m ingestion.pipeline run` loaded 1,550,921 raw rows / 9 tables, 0 rejected; forced re-sync = 0 inserts/updates/deletes |
-| M3 dbt transformations | Verified | 39 models + 3 seeds, 160+ tests; `dbt build` PASS (1 documented warn); incremental demo matches full refresh |
-| M4 Airflow orchestration | In progress | |
-| M5 Business analytics | Pending | |
-| M6 Statistical analysis | Pending | |
-| M7 Predictive models | Pending | |
-| M8 Dashboard | Pending | |
-| M9 BI exports & cloud integrations | Pending | |
-| M10 Testing & optimization | Pending | |
-| M11 Documentation & deployment prep | Pending | |
+| M1 Environment & source data | Verified | Olist dataset downloaded with kagglehub; checksums in `data/raw/olist/_manifest.json` |
+| M2 Ingestion & raw warehouse | Verified | 1,550,921 rows in 9 raw tables, 0 rejected; forced resync = 0 inserts/updates/deletes; rollback proven by an integration test |
+| M3 dbt transformations | Verified | 39 models + 3 seeds; `dbt build` passes with 1 documented warning; incremental replay matches the full refresh (`reports/incremental_demo.md`) |
+| M4 Orchestration | Verified | Airflow 3.3.2 DAG triggered 3 times: runs 1 and 3 succeeded (all 12 tasks); run 2 failed in training because of task-token expiry (diagnosed and fixed in compose); local runner `scripts.run_pipeline` succeeded natively in 148 s (all 10 steps, same model metrics) |
+| M5 Business analytics | Verified | `analytics.run_all` → `data/exports/analytics/*`, 7 recommendations, figures in `reports/figures/` |
+| M6 Statistical analysis | Verified | `reports/statistical_report.md` (H1-H3, power analysis) |
+| M7 Predictive models | Verified | `reports/model_evaluation.md`; artifacts in `ml/artifacts/` (honest result: threshold does not beat no-action on test) |
+| M8 Dashboard | Verified | 6 pages render on the warehouse and demo backends (browser check + 7 AppTest smoke tests); screenshots in `docs/images/`; Docker demo image built and served |
+| M9 BI exports | Verified | 7 Tableau extracts + data dictionary, Excel workbook (7 sheets, formulas, charts), reports, demo dataset |
+| M9b Cloud integrations | Implemented, **not executed** | S3 adapter unit-tested with botocore Stubber; Snowflake SQL + dbt target written; no cloud resources created |
+| M10 Testing & optimisation | Verified | ruff clean; pytest 59 passed (44 unit, 8 integration, 7 smoke); synthetic-fixture pipeline + `dbt build` 208/208 in `commerceiq_test`; `reports/benchmarks.md` |
+| M11 Documentation & deployment prep | Verified | README (generated metrics), `docs/*`, interview guide, resume bullets; deployment steps documented (nothing published) |
+
+## Not done / needs the owner
+- **Publishing**: no git push, no Streamlit Community Cloud app, no Tableau Public workbook. Each needs the owner's accounts and approval.
+- **Cloud**: no AWS S3 bucket or Snowflake account was used (credentials and cost approval needed).
+- **CI**: `.github/workflows/ci.yml` was validated locally step by step (same commands) but has not run on GitHub, since nothing was pushed.
+- **Unit-test coverage** of Python modules is 23% by line. Most analytics and ML code reads the warehouse and is exercised by the pipeline runs and integration tests rather than unit tests.
 
 ## Decisions log
-- Default warehouse: PostgreSQL 16 in Docker (host port 5433; host already runs a Postgres on 5432).
-- Airflow 3.3.2 (latest stable patch line at build time) runs pipeline steps in an isolated venv inside the image, because Airflow's pinned dependencies conflict with SQLAlchemy 2 / dbt 1.10 used by the project.
-- Analysis window 2017-01-01..2018-08-31: 2016 months are sparse (Nov-2016 has 0 orders) and Sep/Oct-2018 contain only 20 orders (16 placed in Sep, mostly canceled). Detected automatically in `mart_monthly_revenue`.
+- Default warehouse PostgreSQL 16 in Docker on host port 5433 (a host Postgres already uses 5432).
+- Airflow 3.3.2 runs pipeline steps in an isolated venv inside its image (dependency conflicts with SQLAlchemy 2 / dbt 1.10). `AIRFLOW__EXECUTION_API__JWT_EXPIRATION_TIME=3600` prevents slow tasks being SIGTERMed.
+- Analysis window 2017-01-01..2018-08-31; unreliable months are detected automatically in `mart_monthly_revenue`.
 - Reviews grain = (review_id, order_id); order-level satisfaction uses the latest answered review.
-- Seller service metrics use single-seller orders only (1,278 multi-seller orders excluded from attribution).
+- Seller service metrics use single-seller orders only; sellers need at least 30 attributable delivered orders to be ranked.
+- Published outputs use state-level geography and salted-hash pseudonymous keys (salt random per build, never stored).
+- The late-delivery model is selected on validation only; the better-on-test HGB is reported but deliberately not chosen.
 
-## Blockers / external requirements
-- None so far. Snowflake, AWS and Tableau Public need user credentials/authorization (optional).
+## Known data anomalies (kept and documented)
+See `docs/data_quality.md`: 166 carrier-before-purchase, 23 delivered-before-carrier (dbt warning), 8 delivered without a date,
+775 orders without items, 610 products without a category, non-unique review_id, 26% duplicate geolocation rows.

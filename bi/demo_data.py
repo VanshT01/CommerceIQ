@@ -73,3 +73,9 @@ def validate_demo_dataset(out: Path) -> None:
         leaked = cols & FORBIDDEN_COLUMNS
         if leaked and p.parent.name != "artifacts":
             raise ValueError(f"{p} contains identifying columns {leaked}")
+    oe, ie = out / "order_explorer.parquet", out / "item_explorer.parquet"
+    if oe.exists() and ie.exists():
+        o, i = pd.read_parquet(oe), pd.read_parquet(ie)
+        joined = i.merge(o[["order_key", "purchase_date", "order_status"]], on="order_key", how="left", suffixes=("", "_o"))
+        if joined["purchase_date_o"].isna().any() or (joined["order_status"] != joined["order_status_o"]).any():
+            raise ValueError("item_explorer.order_key does not map consistently onto order_explorer.order_key")

@@ -8,9 +8,9 @@
 
 GMV for Jan-Aug 2018 was R$ 8.593.138, compared with R$ 3.574.992 for Jan-Aug 2017 (+140.4%). Monthly GMV has stayed around R$1.0-1.16M since January 2018. August 2018 was -4.1% month over month. The busiest day was 2017-11-24 (Black Friday) with 1,166 orders, against a 2018 median of 225 per day.
 
-### 2. Missing the promised delivery date is the strongest driver of dissatisfaction found in the data.
+### 2. Missing the promised delivery date is the factor most strongly associated with dissatisfaction in the data.
 
-Late orders average 2.27 stars, compared with 4.29 for on-time orders. 62.4% of late orders get a 1-2 star review, against 9.2% of on-time orders (Cliff's delta -0.64, 95% CI -0.65 to -0.63). With delivery time and other factors held fixed, a late order still has 8.0x the odds of a 1-2 star review. Customers react to broken promises, not only to slow delivery.
+Late orders average 2.27 stars, compared with 4.29 for on-time orders. 62.4% of late orders get a 1-2 star review, against 9.2% of on-time orders (Cliff's delta -0.64, 95% CI -0.65 to -0.63). With delivery time and other factors held fixed, a late order still has 8.0x the odds of a 1-2 star review. This suggests customers react to broken promises, not only to slow delivery.
 
 ### 3. Delivery promises are padded overall but fail on long routes and in some states.
 
@@ -28,7 +28,7 @@ Only 3.0% of 94,990 customers ordered more than once (customer_unique_id). Repea
 
 18 of 74 categories (24.3%) produce 80% of GMV, and the top 20% of categories produce 76.4% (the 80/20 rule was checked against the data, not assumed). The top 10% of sellers produce 66.8% of GMV.
 
-### 7. A measurable group of sellers drives a disproportionate share of late deliveries.
+### 7. A measurable group of sellers accounts for a disproportionate share of late deliveries.
 
 80 of 614 ranked sellers have late rates whose 95% lower bound is above the marketplace rate of 6.8%. They account for 2,016 late orders out of 16,834. Bottom-decile sellers average 3.62 stars, compared with 4.52 for the top decile. Rankings are robust to the weighting choice (Spearman >= 0.97).
 
@@ -50,8 +50,8 @@ Only 3.0% of 94,990 customers ordered more than once (customer_unique_id). Repea
 |---|---:|
 | Promised (estimated) window (days) | 24.00 |
 | Total purchase -> delivery (days) | 10.21 |
-| Approval -> carrier (days) | 1.84 |
 | Purchase -> approval (days) | 0.01 |
+| Approval -> carrier (days) | 1.84 |
 | Carrier -> customer (days) | 7.10 |
 
 ## Recommendations (rule-based, evidence-linked)

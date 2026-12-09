@@ -123,15 +123,23 @@ def main(argv: list[str] | None = None) -> None:
         engine = get_engine()
         load_postgres.init_warehouse(engine)
         load_postgres.ensure_run(engine, run_id)
+        # When an orchestrator owns the run (COMMERCEIQ_RUN_ID set), only record this step; the
+        # orchestrator marks the overall run as success/failed. Standalone CLI runs close their own run.
+        owned = os.getenv("COMMERCEIQ_RUN_ID") is None
         try:
-            print(json.dumps(step_load(run_id, args.force), indent=2))
-            load_postgres.finish_run(engine, run_id, "success")
+            results = step_load(run_id, args.force)
+            print(json.dumps(results, indent=2))
+            load_postgres.record_step(engine, run_id, "load_raw", {"sources": results})
+            if owned:
+                load_postgres.finish_run(engine, run_id, "success")
         except BaseException as exc:
             load_postgres.finish_run(engine, run_id, "failed", str(exc)[:2000])
             raise
     elif args.cmd == "run":
         run_id = run_all(args.force_load, args.source_dir)
-        if args.finish:
+        # Standalone invocations own their run and close it; under an orchestrator (COMMERCEIQ_RUN_ID set)
+        # later steps still follow, so the run is only closed when --finish is passed.
+        if args.finish or os.getenv("COMMERCEIQ_RUN_ID") is None:
             load_postgres.finish_run(get_engine(), run_id, "success")
         print(run_id)
 

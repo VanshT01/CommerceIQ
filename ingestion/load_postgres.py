@@ -105,7 +105,7 @@ def upsert_frame(engine: Engine, spec: SourceSpec, df: pd.DataFrame, *, checksum
     data_cols = ["_source_row_number", *spec.columns]
     key = list(spec.key_columns)
     col_list = ", ".join(f'"{c}"' for c in data_cols)
-    tmp_defs = ", ".join([f'"_source_row_number" BIGINT'] + [f'"{c}" {PG_TYPES[t]}' for c, t in spec.columns.items()])
+    tmp_defs = ", ".join(['"_source_row_number" BIGINT'] + [f'"{c}" {PG_TYPES[t]}' for c, t in spec.columns.items()])
     non_key = [c for c in data_cols if c not in key]
     set_clause = ", ".join(f'"{c}" = EXCLUDED."{c}"' for c in non_key)
     distinct_lhs = ", ".join(f't."{c}"' for c in non_key)

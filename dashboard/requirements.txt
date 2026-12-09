@@ -1,0 +1,13 @@
+# Minimal runtime for the read-only public demo (COMMERCEIQ_DATA_BACKEND=demo). No database driver
+# is needed: the demo reads the pre-aggregated, pseudonymised Parquet files in data/demo.
+pandas==2.3.3
+numpy==2.2.6
+pyarrow==26.0.1
+scikit-learn==1.9.1
+joblib==1.6.0
+scipy==1.17.1
+statsmodels==0.15.0
+plotly==7.2.0
+streamlit==1.68.0
+python-dotenv==1.2.4
+SQLAlchemy==2.0.59

@@ -23,10 +23,10 @@ import statsmodels.formula.api as smf
 from scipy import stats
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 from statsmodels.stats.multitest import multipletests
-from statsmodels.stats.power import NormalIndPower
-from statsmodels.stats.proportion import confint_proportions_2indep, proportion_effectsize
+from statsmodels.stats.proportion import confint_proportions_2indep
 
 from analytics.common import PALETTE, save_json, savefig, style
+from analytics.power import sample_size_two_proportions  # noqa: F401  (re-exported)
 from commerceiq.db import read_sql
 
 SEED = 42
@@ -294,21 +294,6 @@ def hypothesis_3() -> dict:
 # ---------------------------------------------------------------------------------------------
 # Power calculator (hypothetical experiments)
 # ---------------------------------------------------------------------------------------------
-def sample_size_two_proportions(baseline: float, relative_lift: float, alpha: float = 0.05, power: float = 0.8,
-                                ratio: float = 1.0) -> dict:
-    """Per-arm sample size for a HYPOTHETICAL two-arm test on a conversion-type metric."""
-    if not 0 < baseline < 1 or relative_lift <= -1:
-        raise ValueError("baseline must be in (0,1) and lift > -100%")
-    target = baseline * (1 + relative_lift)
-    if not 0 < target < 1:
-        raise ValueError("baseline * (1 + lift) must be in (0,1)")
-    es = proportion_effectsize(target, baseline)
-    n1 = NormalIndPower().solve_power(effect_size=es, alpha=alpha, power=power, ratio=ratio, alternative="two-sided")
-    return {"baseline": baseline, "target": target, "relative_lift": relative_lift, "alpha": alpha, "power": power,
-            "cohens_h": float(es), "n_control": int(np.ceil(n1)), "n_treatment": int(np.ceil(n1 * ratio)),
-            "label": "HYPOTHETICAL experiment design - the historical dataset contains no randomized experiments."}
-
-
 def charts(df: pd.DataFrame) -> list[str]:
     style()
     paths = []

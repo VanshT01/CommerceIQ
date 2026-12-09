@@ -1,0 +1,155 @@
+{
+  "measured_at": "2026-12-09T06:29:41.786437+00:00",
+  "hardware": {
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.11.13",
+    "cpus": 8,
+    "cpu": "Apple M2",
+    "memory_gb": 8.0,
+    "postgres": "16.16"
+  },
+  "queries": [
+    {
+      "query": "Customer order history (point lookup on customer_unique_id)",
+      "unindexed_ms": 9.927,
+      "unindexed_plan": "Sort \u2192 Seq Scan on fact_orders",
+      "indexed_ms": 0.032,
+      "indexed_plan": "Sort \u2192 Bitmap Heap Scan on fact_orders \u2192 Bitmap Index Scan using 3c169d30\u2026",
+      "speedup": 310.2
+    },
+    {
+      "query": "One week of orders (range scan on purchased_at)",
+      "unindexed_ms": 13.213,
+      "unindexed_plan": "Aggregate \u2192 Seq Scan on fact_orders",
+      "indexed_ms": 0.855,
+      "indexed_plan": "Aggregate \u2192 Bitmap Heap Scan on fact_orders \u2192 Bitmap Index Scan using 34abc6df\u2026",
+      "speedup": 15.5
+    },
+    {
+      "query": "State x month slice (composite index customer_state, purchase_month)",
+      "unindexed_ms": 13.797,
+      "unindexed_plan": "Aggregate \u2192 Sort \u2192 Seq Scan on fact_orders",
+      "indexed_ms": 0.178,
+      "indexed_plan": "Aggregate \u2192 Sort \u2192 Bitmap Heap Scan on fact_orders \u2192 Bitmap Index Scan using 54f63d98\u2026",
+      "speedup": 77.5
+    },
+    {
+      "query": "Seller drill-down (items by seller_id)",
+      "unindexed_ms": 8.218,
+      "unindexed_plan": "Aggregate \u2192 Seq Scan on fact_order_items",
+      "indexed_ms": 0.799,
+      "indexed_plan": "Aggregate \u2192 Bitmap Heap Scan on fact_order_items \u2192 Bitmap Index Scan using fa2248b8\u2026",
+      "speedup": 10.3
+    },
+    {
+      "query": "Full-month aggregate (planner should prefer a scan either way)",
+      "unindexed_ms": 25.518,
+      "unindexed_plan": "Aggregate \u2192 Seq Scan on fact_orders",
+      "indexed_ms": 24.275,
+      "indexed_plan": "Aggregate \u2192 Seq Scan on fact_orders",
+      "speedup": 1.1
+    }
+  ],
+  "loading": [
+    {
+      "method": "executemany INSERT",
+      "rows": 20000,
+      "seconds": 2.554,
+      "rows_per_second": 7830
+    },
+    {
+      "method": "COPY FROM STDIN",
+      "rows": 20000,
+      "seconds": 0.077,
+      "rows_per_second": 260888
+    }
+  ],
+  "formats": [
+    {
+      "source": "customers",
+      "csv_mb": 9.03,
+      "parquet_mb": 7.62,
+      "size_ratio": 1.2,
+      "csv_read_s": 0.096,
+      "parquet_read_s": 0.12
+    },
+    {
+      "source": "geolocation",
+      "csv_mb": 61.27,
+      "parquet_mb": 21.3,
+      "size_ratio": 2.9,
+      "csv_read_s": 0.685,
+      "parquet_read_s": 0.17
+    },
+    {
+      "source": "orders",
+      "csv_mb": 17.65,
+      "parquet_mb": 10.99,
+      "size_ratio": 1.6,
+      "csv_read_s": 0.185,
+      "parquet_read_s": 0.022
+    },
+    {
+      "source": "order_items",
+      "csv_mb": 15.44,
+      "parquet_mb": 7.12,
+      "size_ratio": 2.2,
+      "csv_read_s": 0.155,
+      "parquet_read_s": 0.029
+    },
+    {
+      "source": "order_payments",
+      "csv_mb": 5.78,
+      "parquet_mb": 4.46,
+      "size_ratio": 1.3,
+      "csv_read_s": 0.059,
+      "parquet_read_s": 0.014
+    },
+    {
+      "source": "order_reviews",
+      "csv_mb": 14.45,
+      "parquet_mb": 10.11,
+      "size_ratio": 1.4,
+      "csv_read_s": 0.191,
+      "parquet_read_s": 0.032
+    },
+    {
+      "source": "products",
+      "csv_mb": 2.38,
+      "parquet_mb": 1.61,
+      "size_ratio": 1.5,
+      "csv_read_s": 0.027,
+      "parquet_read_s": 0.007
+    },
+    {
+      "source": "sellers",
+      "csv_mb": 0.17,
+      "parquet_mb": 0.15,
+      "size_ratio": 1.1,
+      "csv_read_s": 0.003,
+      "parquet_read_s": 0.002
+    },
+    {
+      "source": "category_translation",
+      "csv_mb": 0.0,
+      "parquet_mb": 0.01,
+      "size_ratio": 0.5,
+      "csv_read_s": 0.001,
+      "parquet_read_s": 0.001
+    }
+  ],
+  "dashboard": [
+    {
+      "step": "Warehouse query: order explorer (99k orders, pseudonymised)",
+      "seconds": 1.152
+    },
+    {
+      "step": "Demo Parquet read of the same dataset",
+      "seconds": 0.028
+    },
+    {
+      "step": "Filter + monthly aggregate on cached in-memory frame (what a cached rerun does)",
+      "seconds": 0.0134
+    }
+  ]
+}

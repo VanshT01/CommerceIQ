@@ -49,7 +49,10 @@ services:
       # Local development only: every UI user is an admin and no login is required.
       AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
       AIRFLOW__CORE__PARALLELISM: "4"
-      AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "30"
+      # Long CPU-bound tasks (model training) on small laptops can outlive the default 10-minute
+      # task-execution token; give tasks an hour so a slow run is not SIGTERMed mid-training.
+      AIRFLOW__EXECUTION_API__JWT_EXPIRATION_TIME: "3600"
       COMMERCEIQ_HOME: /opt/commerceiq
       COMMERCEIQ_RAW_DIR: /opt/commerceiq/data/raw/olist
       COMMERCEIQ_PYTHON: /opt/commerceiq-venv/bin/python

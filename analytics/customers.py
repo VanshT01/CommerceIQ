@@ -79,6 +79,10 @@ def run() -> dict:
     ov = overview()
     save_frame(frequency_distribution(ov), "customer_frequency_distribution")
     save_frame(acquisition_trend(), "customer_acquisition_trend")
+    gaps = ov["days_to_second_purchase"].dropna()
+    edges = np.concatenate([[0, 1], np.arange(15, 615, 15)])
+    counts, _ = np.histogram(gaps.clip(upper=edges[-1] - 1e-9), bins=edges)
+    save_frame(pd.DataFrame({"days_from": edges[:-1], "days_to": edges[1:], "customers": counts}), "time_to_second_purchase_hist")
     out = repeat_metrics(ov)
     out["figures"] = charts(ov)
     return out

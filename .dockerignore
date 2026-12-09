@@ -1,0 +1,12 @@
+.venv
+.git
+data/raw
+data/processed
+data/quarantine
+data/exports
+dbt_commerceiq/target
+dbt_commerceiq/logs
+orchestration/logs
+**/__pycache__
+.pytest_cache
+.ruff_cache

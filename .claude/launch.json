@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "dashboard", "runtimeExecutable": ".venv/bin/streamlit", "runtimeArgs": ["run", "dashboard/app.py", "--server.port", "8501"], "port": 8501},
+    {"name": "dashboard-demo", "runtimeExecutable": "env", "runtimeArgs": ["COMMERCEIQ_DATA_BACKEND=demo", ".venv/bin/streamlit", "run", "dashboard/app.py", "--server.port", "8502"], "port": 8502}
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "model_version": "late_delivery_v1",
   "selected_model": "logistic_regression",
-  "trained_at": "2026-12-09T04:57:42.865013+00:00",
+  "trained_at": "2026-12-09T06:39:11.661034+00:00",
   "random_seed": 42,
   "prediction_timestamp": "order approval (payment confirmed)",
   "target": "delivered calendar date > estimated delivery date (delivered orders only)",

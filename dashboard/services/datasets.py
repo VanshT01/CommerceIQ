@@ -30,11 +30,15 @@ left join staging.brazil_states ss on ss.state_code = o.primary_seller_state
 """
 
 ITEM_EXPLORER_SQL = """
-select dense_rank() over (order by md5(i.order_id || :salt)) as order_key,
+with keys as (
+    select order_id, dense_rank() over (order by md5(order_id || :salt)) as order_key from warehouse.fact_orders
+)
+select k.order_key,
        i.purchased_at::date as purchase_date, i.order_status, i.is_valid_sale, i.category_name,
        i.customer_state, cs.region as customer_region, i.seller_state, ss.region as seller_region,
        i.price, i.freight_value, i.item_gmv
 from warehouse.fact_order_items i
+join keys k on k.order_id = i.order_id
 left join staging.brazil_states cs on cs.state_code = i.customer_state
 left join staging.brazil_states ss on ss.state_code = i.seller_state
 """

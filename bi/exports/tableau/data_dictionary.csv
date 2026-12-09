@@ -1,127 +1,127 @@
 extract,grain,column,dtype,description,source_model
-executive_kpis.csv,One row per reporting scope.,period_scope,object,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,start_date,object,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,end_date,object,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,gmv,float64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,item_sales_value,float64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,freight_value,float64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,payments_observed,float64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,orders_placed,int64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,valid_orders,int64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,delivered_orders,int64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,canceled_orders,int64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,cancel_rate,float64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,unique_customers,int64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,avg_order_value,float64,,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,period_scope,object,"Reporting scope label (analysis window, full history, last complete month, comparison months).",mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,start_date,object,First date included in the reporting scope.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,end_date,object,Last date included in the reporting scope.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,gmv,float64,"Gross merchandise value: item price + freight of valid (non-canceled) orders, BRL. Not Olist revenue.",mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,item_sales_value,float64,"Sum of item prices excluding freight (BRL), valid orders.",mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,freight_value,float64,Freight charged (BRL).,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,payments_observed,float64,"Sum of payment records (BRL); can differ from GMV (vouchers, instalment interest).",mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,orders_placed,int64,Orders placed (any status) in scope.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,valid_orders,int64,Orders not canceled or unavailable.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,delivered_orders,int64,Orders delivered to the customer with a delivery timestamp.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,canceled_orders,int64,Orders with status canceled or unavailable.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,cancel_rate,float64,Share of orders with status canceled or unavailable.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,unique_customers,int64,Distinct customers (customer_unique_id) with a valid order.,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,avg_order_value,float64,GMV / valid orders (BRL).,mart_executive_kpis
 executive_kpis.csv,One row per reporting scope.,repeat_customer_rate,float64,Share of customers (customer_unique_id) with 2+ valid orders WITHIN the scope.,mart_executive_kpis
 executive_kpis.csv,One row per reporting scope.,on_time_rate,float64,Share of delivered orders delivered on or before the promised date.,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,avg_delivery_days,float64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,avg_review_score,float64,,mart_executive_kpis
-executive_kpis.csv,One row per reporting scope.,low_review_share,float64,,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,avg_delivery_days,float64,Mean days from purchase to delivery (delivered orders).,mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,avg_review_score,float64,"Mean order review score (1-5), latest-answered review per order.",mart_executive_kpis
+executive_kpis.csv,One row per reporting scope.,low_review_share,float64,Share of reviewed orders scored 1 or 2.,mart_executive_kpis
 monthly_revenue.csv,One row per calendar month.,month,object,First day of the month.,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,orders_placed,int64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,valid_orders,int64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,delivered_orders,int64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,canceled_orders,int64,,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,orders_placed,int64,Orders placed (any status) in scope.,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,valid_orders,int64,Orders not canceled or unavailable.,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,delivered_orders,int64,Orders delivered to the customer with a delivery timestamp.,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,canceled_orders,int64,Orders with status canceled or unavailable.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,gmv,float64,GMV of valid orders (BRL).,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,item_sales_value,float64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,freight_value,float64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,payments_observed,float64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,active_customers,int64,,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,item_sales_value,float64,"Sum of item prices excluding freight (BRL), valid orders.",mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,freight_value,float64,Freight charged (BRL).,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,payments_observed,float64,"Sum of payment records (BRL); can differ from GMV (vouchers, instalment interest).",mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,active_customers,int64,Distinct customers (customer_unique_id) with a valid order in the period.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,new_customers,int64,People (customer_unique_id) whose first valid purchase falls in the month.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,returning_customers,int64,Active customers minus new customers.,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,avg_order_value,float64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,cancel_rate,float64,,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,avg_order_value,float64,GMV / valid orders (BRL).,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,cancel_rate,float64,Share of orders with status canceled or unavailable.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,is_fully_observed,bool,The dataset's coverage spans the entire month.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,is_sparse,bool,Fewer than 10% of the median monthly valid orders (onboarding or data cut-off months).,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,is_reliable,bool,Fully observed and not sparse. Growth rates require reliable current and comparison months.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,gmv_mom_growth,float64,(GMV - previous month GMV) / previous month GMV; NULL unless both months are reliable.,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,orders_mom_growth,float64,,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,orders_mom_growth,float64,Month-over-month growth in valid orders; blank when either month is unreliable.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,gmv_yoy_growth,float64,"Growth versus the same month one year earlier; NULL unless both are reliable. Early-2017 months are ramp-up months, so 2018 YoY rates are inflated.",mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,gmv_rolling_3m_avg,float64,,mart_monthly_revenue
-monthly_revenue.csv,One row per calendar month.,gmv_running_total,float64,,mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,gmv_rolling_3m_avg,float64,"Average monthly GMV over the current and two previous months, counting reliable months only.",mart_monthly_revenue
+monthly_revenue.csv,One row per calendar month.,gmv_running_total,float64,Cumulative GMV from the first month in the mart.,mart_monthly_revenue
 monthly_revenue.csv,One row per calendar month.,comparison_note,object,Human-readable reason a period comparison is unavailable or misleading.,mart_monthly_revenue
 customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",cohort_month,object,Month of the person's first valid purchase.,mart_customer_cohorts
 customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",period_number,int64,Months since the cohort month (0 = acquisition month).,mart_customer_cohorts
-customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",activity_month,object,,mart_customer_cohorts
-customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",cohort_size,int64,,mart_customer_cohorts
-customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",max_observable_period,int64,,mart_customer_cohorts
-customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",active_customers,int64,,mart_customer_cohorts
+customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",activity_month,object,Calendar month in which the cohort activity occurred.,mart_customer_cohorts
+customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",cohort_size,int64,Customers whose first valid purchase was in the cohort month.,mart_customer_cohorts
+customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",max_observable_period,int64,Last month offset observable for the cohort before 2018-08-31 (right-censoring limit).,mart_customer_cohorts
+customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",active_customers,int64,Distinct customers (customer_unique_id) with a valid order in the period.,mart_customer_cohorts
 customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",retention_rate,float64,Share of the cohort that purchased in that month (not a churn rate).,mart_customer_cohorts
-customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",period_orders,int64,,mart_customer_cohorts
-customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",period_gmv,float64,,mart_customer_cohorts
+customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",period_orders,int64,Valid orders from cohort customers in that month offset.,mart_customer_cohorts
+customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",period_gmv,float64,GMV from cohort customers in that month offset.,mart_customer_cohorts
 customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",cumulative_gmv_per_customer,float64,Cumulative observed GMV per acquired customer by this period (BRL).,mart_customer_cohorts
 customer_cohorts.csv,"One row per (cohort_month, period_number); observable periods only.",cumulative_repeat_rate,float64,Share of the cohort that has made a second purchase by this period.,mart_customer_cohorts
-rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",segment,object,,mart_customer_rfm
+rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",segment,object,RFM segment (rule ladder: Champions ... Inactive).,mart_customer_rfm
 rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",r_score,int64,"Recency quintile score 1-5 (5 = most recent), tie-safe via percent_rank.",mart_customer_rfm
 rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",f_score,int64,"Frequency tier 1 (one order), 2 (two orders), 3 (three or more).",mart_customer_rfm
 rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",m_score,int64,Monetary quintile score 1-5 (5 = highest observed spend).,mart_customer_rfm
-rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",customers,int64,,mart_customer_rfm
-rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",observed_gmv,float64,,mart_customer_rfm
-rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",avg_spend,float64,,mart_customer_rfm
-rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",avg_recency_days,float64,,mart_customer_rfm
-rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",avg_orders,float64,,mart_customer_rfm
-seller_performance.csv,One row per seller.,seller_id,object,,mart_seller_performance
-seller_performance.csv,One row per seller.,seller_state,object,,mart_seller_performance
-seller_performance.csv,One row per seller.,seller_region,object,,mart_seller_performance
-seller_performance.csv,One row per seller.,orders,int64,,mart_seller_performance
-seller_performance.csv,One row per seller.,orders_all_statuses,int64,,mart_seller_performance
-seller_performance.csv,One row per seller.,canceled_orders,int64,,mart_seller_performance
-seller_performance.csv,One row per seller.,cancel_rate,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,items_sold,float64,,mart_seller_performance
+rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",customers,int64,Distinct customers (customer_unique_id).,mart_customer_rfm
+rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",observed_gmv,float64,Historical GMV observed for the group (BRL).,mart_customer_rfm
+rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",avg_spend,float64,Mean observed historical GMV per customer (BRL); not predicted lifetime value.,mart_customer_rfm
+rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",avg_recency_days,float64,Mean days between the customer's last purchase and the reference date 2018-09-01.,mart_customer_rfm
+rfm_segments.csv,"One row per (segment, R, F, M score cell); aggregated - no customer identifiers.",avg_orders,float64,Mean valid orders per customer.,mart_customer_rfm
+seller_performance.csv,One row per seller.,seller_id,object,Olist seller identifier (business entity; not personal data).,mart_seller_performance
+seller_performance.csv,One row per seller.,seller_state,object,Seller state (UF code).,mart_seller_performance
+seller_performance.csv,One row per seller.,seller_region,object,Brazilian macro-region of the seller's state.,mart_seller_performance
+seller_performance.csv,One row per seller.,orders,int64,Distinct orders.,mart_seller_performance
+seller_performance.csv,One row per seller.,orders_all_statuses,int64,"Orders of any status, including canceled.",mart_seller_performance
+seller_performance.csv,One row per seller.,canceled_orders,int64,Orders with status canceled or unavailable.,mart_seller_performance
+seller_performance.csv,One row per seller.,cancel_rate,float64,Share of orders with status canceled or unavailable.,mart_seller_performance
+seller_performance.csv,One row per seller.,items_sold,float64,Order items sold (valid orders).,mart_seller_performance
 seller_performance.csv,One row per seller.,gmv,float64,GMV of the seller's own items (exact attribution).,mart_seller_performance
-seller_performance.csv,One row per seller.,item_sales_value,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,gmv_share,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,customers,int64,,mart_seller_performance
-seller_performance.csv,One row per seller.,states_served,int64,,mart_seller_performance
-seller_performance.csv,One row per seller.,attributable_delivered_orders,int64,,mart_seller_performance
+seller_performance.csv,One row per seller.,item_sales_value,float64,"Sum of item prices excluding freight (BRL), valid orders.",mart_seller_performance
+seller_performance.csv,One row per seller.,gmv_share,float64,Share of total GMV in scope.,mart_seller_performance
+seller_performance.csv,One row per seller.,customers,int64,Distinct customers (customer_unique_id).,mart_seller_performance
+seller_performance.csv,One row per seller.,states_served,int64,Distinct customer states the seller delivered to.,mart_seller_performance
+seller_performance.csv,One row per seller.,attributable_delivered_orders,int64,Delivered single-seller orders used to attribute delivery metrics to the seller.,mart_seller_performance
 seller_performance.csv,One row per seller.,on_time_rate,float64,On-time share of the seller's attributable (single-seller) delivered orders.,mart_seller_performance
-seller_performance.csv,One row per seller.,late_rate,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,avg_delivery_days,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,avg_days_late_when_late,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,attributable_reviews,int64,,mart_seller_performance
-seller_performance.csv,One row per seller.,avg_review_score,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,late_handoff_rate,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,is_rankable,bool,,mart_seller_performance
+seller_performance.csv,One row per seller.,late_rate,float64,Late orders / delivered orders.,mart_seller_performance
+seller_performance.csv,One row per seller.,avg_delivery_days,float64,Mean days from purchase to delivery (delivered orders).,mart_seller_performance
+seller_performance.csv,One row per seller.,avg_days_late_when_late,float64,"Mean days past the promised date, among late orders only.",mart_seller_performance
+seller_performance.csv,One row per seller.,attributable_reviews,int64,Reviews on single-seller orders used to attribute review metrics to the seller.,mart_seller_performance
+seller_performance.csv,One row per seller.,avg_review_score,float64,"Mean order review score (1-5), latest-answered review per order.",mart_seller_performance
+seller_performance.csv,One row per seller.,late_handoff_rate,float64,Share of attributable orders handed to the carrier after the seller's shipping limit date.,mart_seller_performance
+seller_performance.csv,One row per seller.,is_rankable,bool,True when the seller has >= 30 attributable delivered orders and is ranked.,mart_seller_performance
 seller_performance.csv,One row per seller.,composite_score,float64,"0-100 weighted percentile score (35% on-time, 35% review, 15% hand-off, 15% non-cancellation); NULL if not rankable.",mart_seller_performance
-seller_performance.csv,One row per seller.,composite_rank,float64,,mart_seller_performance
-seller_performance.csv,One row per seller.,performance_tier,object,,mart_seller_performance
-seller_performance.csv,One row per seller.,first_order_at,datetime64[ns],,mart_seller_performance
-seller_performance.csv,One row per seller.,last_order_at,datetime64[ns],,mart_seller_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",purchase_month,object,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",customer_state,object,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",customer_region,object,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",delivered_orders,int64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",late_orders,int64,,mart_delivery_performance
+seller_performance.csv,One row per seller.,composite_rank,float64,Rank of the composite seller score among rankable sellers (1 = best).,mart_seller_performance
+seller_performance.csv,One row per seller.,performance_tier,object,"Seller tier by composite score percentile: Top 10%, Above median, Below median, Bottom 10%, Insufficient volume.",mart_seller_performance
+seller_performance.csv,One row per seller.,first_order_at,datetime64[ns],Timestamp of the first valid order in scope.,mart_seller_performance
+seller_performance.csv,One row per seller.,last_order_at,datetime64[ns],Timestamp of the last valid order in scope.,mart_seller_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",purchase_month,object,Calendar month of the order purchase timestamp.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",customer_state,object,Customer state (UF code). State is the finest geography published.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",customer_region,object,Brazilian macro-region of the customer's state.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",delivered_orders,int64,Orders delivered to the customer with a delivery timestamp.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",late_orders,int64,Delivered orders whose delivery date is after the promised date.,mart_delivery_performance
 logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",late_rate,float64,Share of delivered orders delivered after the promised date.,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_delivery_days,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",median_delivery_days,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",p90_delivery_days,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_promised_days,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_days_late_when_late,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_hours_to_approval,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_days_approval_to_carrier,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_days_carrier_to_customer,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_freight_value,float64,,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_delivery_days,float64,Mean days from purchase to delivery (delivered orders).,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",median_delivery_days,float64,Median days from purchase to delivery.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",p90_delivery_days,float64,90th percentile of days from purchase to delivery.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_promised_days,float64,Mean days from purchase to the estimated (promised) delivery date.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_days_late_when_late,float64,"Mean days past the promised date, among late orders only.",mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_hours_to_approval,float64,Mean hours from purchase to payment approval.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_days_approval_to_carrier,float64,Mean days from payment approval to carrier hand-off.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_days_carrier_to_customer,float64,Mean days from carrier hand-off to delivery to the customer.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_freight_value,float64,Mean freight (BRL) per order item.,mart_delivery_performance
 logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_distance_km,float64,Mean straight-line distance between customer and primary-seller zip centroids (not route distance).,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_review_on_time,float64,,mart_delivery_performance
-logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_review_late,float64,,mart_delivery_performance
-geographic_performance.csv,One row per state.,state_code,object,,mart_geographic_performance
-geographic_performance.csv,One row per state.,state_name,object,,mart_geographic_performance
-geographic_performance.csv,One row per state.,region,object,,mart_geographic_performance
-geographic_performance.csv,One row per state.,customers,int64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,orders,int64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,gmv,float64,,mart_geographic_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_review_on_time,float64,Mean review score of orders delivered on or before the promised date.,mart_delivery_performance
+logistics_performance.csv,"One row per (purchase_month, customer_state), delivered orders.",avg_review_late,float64,Mean review score of orders delivered late.,mart_delivery_performance
+geographic_performance.csv,One row per state.,state_code,object,Brazilian state (UF) code.,mart_geographic_performance
+geographic_performance.csv,One row per state.,state_name,object,Brazilian state name.,mart_geographic_performance
+geographic_performance.csv,One row per state.,region,object,"Brazilian macro-region (North, Northeast, Center-West, Southeast, South).",mart_geographic_performance
+geographic_performance.csv,One row per state.,customers,int64,Distinct customers (customer_unique_id).,mart_geographic_performance
+geographic_performance.csv,One row per state.,orders,int64,Distinct orders.,mart_geographic_performance
+geographic_performance.csv,One row per state.,gmv,float64,"Gross merchandise value: item price + freight of valid (non-canceled) orders, BRL. Not Olist revenue.",mart_geographic_performance
 geographic_performance.csv,One row per state.,gmv_share,float64,Share of analysis-window GMV from customers in the state.,mart_geographic_performance
-geographic_performance.csv,One row per state.,item_sales_value,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,freight_value,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,avg_order_value,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,avg_freight_per_order,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,freight_to_item_ratio,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,late_rate,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,avg_delivery_days,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,avg_review_score,float64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,avg_distance_km,float64,,mart_geographic_performance
+geographic_performance.csv,One row per state.,item_sales_value,float64,"Sum of item prices excluding freight (BRL), valid orders.",mart_geographic_performance
+geographic_performance.csv,One row per state.,freight_value,float64,Freight charged (BRL).,mart_geographic_performance
+geographic_performance.csv,One row per state.,avg_order_value,float64,GMV / valid orders (BRL).,mart_geographic_performance
+geographic_performance.csv,One row per state.,avg_freight_per_order,float64,Mean freight (BRL) per valid order.,mart_geographic_performance
+geographic_performance.csv,One row per state.,freight_to_item_ratio,float64,Freight value / item sales value.,mart_geographic_performance
+geographic_performance.csv,One row per state.,late_rate,float64,Late orders / delivered orders.,mart_geographic_performance
+geographic_performance.csv,One row per state.,avg_delivery_days,float64,Mean days from purchase to delivery (delivered orders).,mart_geographic_performance
+geographic_performance.csv,One row per state.,avg_review_score,float64,"Mean order review score (1-5), latest-answered review per order.",mart_geographic_performance
+geographic_performance.csv,One row per state.,avg_distance_km,float64,"Mean straight-line km between seller and customer zip-prefix centroids (proxy, not route).",mart_geographic_performance
 geographic_performance.csv,One row per state.,same_state_seller_share,float64,Share of orders whose primary seller is in the customer's state.,mart_geographic_performance
-geographic_performance.csv,One row per state.,active_sellers,int64,,mart_geographic_performance
-geographic_performance.csv,One row per state.,seller_gmv,float64,,mart_geographic_performance
+geographic_performance.csv,One row per state.,active_sellers,int64,Distinct sellers with at least one valid order item in the period.,mart_geographic_performance
+geographic_performance.csv,One row per state.,seller_gmv,float64,GMV of the seller's order items (BRL).,mart_geographic_performance

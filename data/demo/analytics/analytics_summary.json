@@ -213,8 +213,8 @@
     "stage_medians_days": {
       "Promised (estimated) window (days)": 24.0,
       "Total purchase -> delivery (days)": 10.21,
-      "Approval -> carrier (days)": 1.84,
       "Purchase -> approval (days)": 0.01,
+      "Approval -> carrier (days)": 1.84,
       "Carrier -> customer (days)": 7.1
     },
     "worst_state_late_rate": {
@@ -238,7 +238,7 @@
         "region": "North",
         "orders": 1828.0,
         "late_rate": 0.08619595946416128,
-        "avg_delivery_days": 22.605680263300854
+        "avg_delivery_days": 22.60568026330085
       },
       {
         "region": "Northeast",
@@ -542,14 +542,14 @@
       "/Users/vanshtalreja/CommerceIQ/reports/figures/h2_review_by_duration.png"
     ]
   },
-  "generated_at": "2026-12-09T05:00:49.251479+00:00",
+  "generated_at": "2026-12-09T06:38:56.920982+00:00",
   "timings_seconds": {
-    "revenue": 1.9,
-    "customers": 1.53,
-    "segmentation": 24.06,
-    "cohorts": 0.2,
-    "sellers": 0.25,
-    "logistics": 0.89,
-    "statistics": 45.58
+    "revenue": 1.07,
+    "customers": 1.08,
+    "segmentation": 21.17,
+    "cohorts": 0.16,
+    "sellers": 0.19,
+    "logistics": 0.61,
+    "statistics": 42.99
   }
 }

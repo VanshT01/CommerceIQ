@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 
 from analytics import recommendations
-from bi import demo_data, excel_report, reports, tableau_extracts
+from bi import data_dictionary, demo_data, excel_report, reports, tableau_extracts
 from commerceiq.config import PROJECT_ROOT
 from commerceiq.logging import get_logger
 
@@ -17,6 +17,8 @@ log = get_logger("bi")
 def main() -> dict:
     recs = recommendations.run()
     report_paths = reports.build()
+    reports.update_readme()
+    data_dictionary.build()
     bi_dir = PROJECT_ROOT / "bi" / "exports"
     dictionary = tableau_extracts.build(bi_dir / "tableau")
     xlsx = excel_report.build(bi_dir / "CommerceIQ_Report.xlsx")

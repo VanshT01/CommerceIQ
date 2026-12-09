@@ -34,7 +34,15 @@ from analytics.common import PALETTE, savefig, style
 from commerceiq.config import get_settings
 from commerceiq.logging import get_logger
 from ml import evaluation as ev
-from ml.features import CATEGORICAL_FEATURES, FEATURES, NUMERIC_FEATURES, TARGET, build_dataset, chronological_split, labelled
+from ml.features import (
+    CATEGORICAL_FEATURES,
+    FEATURES,
+    NUMERIC_FEATURES,
+    TARGET,
+    build_dataset,
+    chronological_split,
+    labelled,
+)
 
 log = get_logger("ml.late_delivery")
 SEED = 42

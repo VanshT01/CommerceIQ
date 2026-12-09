@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from analytics.common import load_frame
+from bi.glossary import GLOSSARY
 from commerceiq.config import PROJECT_ROOT
 from commerceiq.db import read_sql
 
@@ -46,7 +47,7 @@ def build(out_dir: Path) -> pd.DataFrame:
         df.to_csv(out_dir / f"{name}.csv", index=False)
         for c in df.columns:
             dictionary.append({"extract": f"{name}.csv", "grain": grain, "column": c, "dtype": str(df[c].dtype),
-                               "description": desc.get(model, {}).get(c, ""), "source_model": model})
+                               "description": desc.get(model, {}).get(c) or GLOSSARY.get(c, ""), "source_model": model})
     seg = load_frame("rfm_segment_summary")
     seg.to_csv(out_dir / "rfm_segment_summary.csv", index=False)
     d = pd.DataFrame(dictionary)
