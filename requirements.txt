@@ -1,0 +1,20 @@
+# Core runtime for ingestion, dbt, analytics, ML and the Streamlit dashboard.
+# Versions verified together with `pip check` on Python 3.11 (2026-12-08).
+pandas==2.3.3
+numpy==2.2.6
+pyarrow==26.0.1
+SQLAlchemy==2.0.59
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+kagglehub==1.0.3
+scipy==1.17.1
+statsmodels==0.15.0
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+streamlit==1.68.0
+openpyxl==3.1.5
+dbt-core==1.10.23
+dbt-postgres==1.10.2

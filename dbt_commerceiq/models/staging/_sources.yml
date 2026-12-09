@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: olist
+    description: >
+      Raw Olist Brazilian E-commerce Public Dataset (Kaggle: olistbr/brazilian-ecommerce,
+      CC BY-NC-SA 4.0), landed 1:1 by the CommerceIQ ingestion pipeline. Historical data
+      (purchases 2016-09 to 2018-10); not a live feed. Monetary values are BRL.
+    schema: raw
+    loaded_at_field: _loaded_at
+    tables:
+      - name: orders
+        description: One row per order (customer_id is order-scoped; see customers).
+        columns:
+          - name: order_id
+            tests: [unique, not_null]
+      - name: customers
+        description: One row per customer_id. customer_unique_id identifies the person across orders.
+        columns:
+          - name: customer_id
+            tests: [unique, not_null]
+      - name: order_items
+        description: One row per item within an order (order_item_id is the 1-based position).
+      - name: order_payments
+        description: One row per payment sequence within an order (orders can be split across methods).
+      - name: order_reviews
+        description: >
+          One row per (review_id, order_id). review_id is NOT unique on its own and some orders have
+          more than one review record.
+      - name: products
+        columns:
+          - name: product_id
+            tests: [unique, not_null]
+      - name: sellers
+        columns:
+          - name: seller_id
+            tests: [unique, not_null]
+      - name: geolocation
+        description: Many latitude/longitude points per 5-digit zip prefix; contains points outside Brazil.
+      - name: category_translation
+        description: Portuguese -> English category names (2 categories in products are missing).

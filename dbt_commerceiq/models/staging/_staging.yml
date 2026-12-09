@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: stg_olist__orders
+    description: "Grain: one row per order. Cleaned order header with status normalisation and data-quality flags."
+    columns:
+      - name: order_id
+        description: Order natural key.
+        tests: [unique, not_null]
+      - name: customer_id
+        description: Order-scoped customer record id (NOT the person; see customer_unique_id).
+        tests:
+          - not_null
+          - relationships: {to: ref('stg_olist__customers'), field: customer_id}
+      - name: order_status
+        description: Lower-cased order status at the data snapshot.
+        tests:
+          - accepted_values:
+              arguments:
+                values: [delivered, shipped, canceled, unavailable, invoiced, processing, created, approved]
+      - name: purchased_at
+        description: Purchase timestamp (local Brazilian time as provided).
+        tests:
+          - not_null
+          - timestamps_in_order:
+              arguments: {later_column: approved_at}
+      - name: shipped_to_carrier_at
+        description: Carrier hand-off timestamp. 166 source rows precede the purchase (flagged, durations nulled).
+        tests:
+          - timestamps_in_order:
+              arguments: {later_column: delivered_at}
+              config:
+                severity: warn   # 23 known source anomalies, documented in docs/data_quality.md
+      - name: estimated_delivery_date
+        description: Delivery date promised to the customer at purchase.
+        tests: [not_null]
+      - name: is_valid_sale
+        description: TRUE unless the order is canceled or unavailable. Defines GMV inclusion.
+
+  - name: stg_olist__customers
+    description: "Grain: one row per customer_id."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: customer_unique_id
+        description: Person-level identifier used for repeat-purchase and cohort analysis.
+        tests: [not_null]
+      - name: customer_state
+        tests:
+          - not_null
+          - relationships: {to: ref('brazil_states'), field: state_code}
+
+  - name: stg_olist__order_items
+    description: "Grain: one row per order item."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [order_id, order_item_id]
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stg_olist__orders'), field: order_id}
+      - name: product_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stg_olist__products'), field: product_id}
+      - name: seller_id
+        tests:
+          - not_null
+          - relationships: {to: ref('stg_olist__sellers'), field: seller_id}
+      - name: price
+        description: Item price in BRL.
+        tests: [not_null, non_negative]
+      - name: freight_value
+        description: Freight charged for the item in BRL (383 items have zero freight).
+        tests: [not_null, non_negative]
+
+  - name: stg_olist__payments
+    description: "Grain: one row per payment sequence within an order."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [order_id, payment_sequential]
+    columns:
+      - name: payment_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: [credit_card, boleto, voucher, debit_card, unknown]
+      - name: payment_value
+        tests: [not_null, non_negative]
+
+  - name: stg_olist__reviews
+    description: "Grain: one row per (review_id, order_id)."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [review_id, order_id]
+    columns:
+      - name: review_score
+        description: Satisfaction score 1-5.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: stg_olist__products
+    description: "Grain: one row per product, with English category names (missing translations filled from seed)."
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: category_name
+        tests: [not_null]
+      - name: weight_g
+        tests: [non_negative]
+
+  - name: stg_olist__sellers
+    description: "Grain: one row per seller."
+    columns:
+      - name: seller_id
+        tests: [unique, not_null]
+      - name: seller_state
+        tests:
+          - relationships: {to: ref('brazil_states'), field: state_code}
+
+  - name: stg_olist__geolocation
+    description: "Grain: one row per source geolocation point inside Brazil's bounding box."
+    columns:
+      - name: zip_code_prefix
+        tests: [not_null]

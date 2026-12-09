@@ -1,0 +1,34 @@
+# Credentials are read from environment variables only; nothing secret is stored here.
+commerceiq:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('WAREHOUSE_HOST', 'localhost') }}"
+      port: "{{ env_var('WAREHOUSE_PORT', '5433') | int }}"
+      user: "{{ env_var('WAREHOUSE_USER', 'commerceiq') }}"
+      password: "{{ env_var('WAREHOUSE_PASSWORD', 'commerceiq_local_dev') }}"
+      dbname: "{{ env_var('WAREHOUSE_DB', 'commerceiq') }}"
+      schema: public
+      threads: 4
+    ci:
+      type: postgres
+      host: "{{ env_var('WAREHOUSE_HOST', 'localhost') }}"
+      port: "{{ env_var('WAREHOUSE_PORT', '5432') | int }}"
+      user: "{{ env_var('WAREHOUSE_USER', 'postgres') }}"
+      password: "{{ env_var('WAREHOUSE_PASSWORD', 'postgres') }}"
+      dbname: "{{ env_var('WAREHOUSE_DB', 'commerceiq_test') }}"
+      schema: public
+      threads: 4
+    # Optional cloud target - requires `pip install -r requirements-cloud.txt` and Snowflake credentials.
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not-configured') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'not-configured') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'not-configured') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'COMMERCEIQ_TRANSFORMER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'COMMERCEIQ_XS') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'COMMERCEIQ') }}"
+      schema: PUBLIC
+      threads: 4
+      client_session_keep_alive: false

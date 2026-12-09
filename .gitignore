@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv*/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Environment / secrets
+.env
+*.pem
+
+# Data (raw source data is not redistributed; rebuilt via `make download`)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/quarantine/*
+!data/quarantine/.gitkeep
+data/exports/*
+!data/exports/.gitkeep
+
+# dbt
+dbt_commerceiq/target/
+dbt_commerceiq/logs/
+dbt_commerceiq/dbt_packages/
+logs/
+
+# Airflow
+orchestration/logs/
+orchestration/airflow_home/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

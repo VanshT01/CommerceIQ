@@ -1,0 +1,55 @@
+{{ config(materialized="table") }}
+-- Grain: one row per order. Every child table is pre-aggregated to order grain before the join,
+-- so this model has exactly one row per stg order (tested).
+select
+    o.order_id,
+    o.customer_id,
+    c.customer_unique_id,
+    c.customer_zip_code_prefix,
+    c.customer_city,
+    c.customer_state,
+    o.order_status,
+    o.is_valid_sale,
+    o.is_canceled_or_unavailable,
+    o.purchased_at,
+    o.approved_at,
+    o.shipped_to_carrier_at,
+    o.delivered_at,
+    o.estimated_delivery_date,
+    coalesce(it.item_count, 0)          as item_count,
+    coalesce(it.distinct_sellers, 0)    as distinct_sellers,
+    coalesce(it.distinct_products, 0)   as distinct_products,
+    it.distinct_categories,
+    coalesce(it.items_value, 0)         as items_value,
+    coalesce(it.freight_value, 0)       as freight_value,
+    coalesce(it.order_gmv, 0)           as order_gmv,
+    it.primary_seller_id,
+    it.primary_product_id,
+    it.primary_category,
+    it.max_shipping_limit_at,
+    coalesce(p.payment_count, 0)        as payment_count,
+    coalesce(p.payment_total, 0)        as payment_total,
+    p.primary_payment_type,
+    p.max_installments,
+    coalesce(p.used_voucher, false)     as used_voucher,
+    d.hours_to_approval,
+    d.days_approval_to_carrier,
+    d.days_carrier_to_customer,
+    d.delivery_days,
+    d.promised_days,
+    d.days_vs_estimate,
+    d.delivery_status,
+    r.review_score,
+    r.latest_review_id,
+    coalesce(r.review_records, 0)       as review_records,
+    coalesce(r.has_review_comment, false) as has_review_comment,
+    o.dq_carrier_before_purchase,
+    o.dq_delivered_before_carrier,
+    o.dq_delivered_without_date,
+    it.order_id is null                 as dq_order_without_items
+from {{ ref('stg_olist__orders') }} o
+inner join {{ ref('stg_olist__customers') }} c using (customer_id)
+left join {{ ref('int_orders__item_totals') }} it using (order_id)
+left join {{ ref('int_orders__payment_summary') }} p using (order_id)
+left join {{ ref('int_orders__delivery') }} d using (order_id)
+left join {{ ref('int_orders__review_summary') }} r using (order_id)

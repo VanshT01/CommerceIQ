@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: int_geography__zip_centroids
+    description: "Grain: one row per zip prefix. Median lat/lng of geolocation points (privacy-safe area centroid)."
+    columns:
+      - name: zip_code_prefix
+        tests: [unique, not_null]
+  - name: int_orders__item_totals
+    description: "Grain: one row per order with items. Item value, freight, counts and primary seller/category (highest-priced item)."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: order_gmv
+        tests: [not_null, non_negative]
+  - name: int_orders__payment_summary
+    description: "Grain: one row per order with payments. Sum of payment sequences and dominant method."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+  - name: int_orders__review_summary
+    description: "Grain: one row per reviewed order (latest answered review wins)."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+  - name: int_orders__delivery
+    description: "Grain: one row per order. Stage durations in days and delivery status (late/on_time/not_delivered/canceled)."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: delivery_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [late, on_time, not_delivered, canceled]
+      - name: days_approval_to_carrier
+        tests: [non_negative]
+      - name: days_carrier_to_customer
+        tests: [non_negative]
+  - name: int_orders__enriched
+    description: "Grain: one row per order. Order header joined to PRE-AGGREGATED items, payments, delivery and reviews."
+    tests:
+      - row_count_matches:
+          arguments:
+            compare_model: ref('stg_olist__orders')
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+  - name: int_customers__order_history
+    description: "Grain: one row per valid order with per-person sequence number, LAG/LEAD purchase dates and cohort month."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [customer_unique_id, order_sequence]
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: days_since_previous_order
+        tests: [non_negative]
+  - name: int_sellers__order_outcomes
+    description: "Grain: one row per (seller, order). Exact item attribution; order-level outcomes flagged by single-seller orders."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [seller_id, order_id]
+  - name: int_category__monthly_performance
+    description: "Grain: one row per (category, month) for valid-sale orders."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [category_name, month]

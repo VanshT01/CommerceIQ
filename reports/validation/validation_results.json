@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-09T04:25:51.545379+00:00",
+  "summary": {
+    "category_translation": {
+      "valid": 71,
+      "rejected": 0
+    },
+    "customers": {
+      "valid": 99441,
+      "rejected": 0
+    },
+    "sellers": {
+      "valid": 3095,
+      "rejected": 0
+    },
+    "products": {
+      "valid": 32951,
+      "rejected": 0
+    },
+    "geolocation": {
+      "valid": 1000163,
+      "rejected": 0
+    },
+    "orders": {
+      "valid": 99441,
+      "rejected": 0
+    },
+    "order_items": {
+      "valid": 112650,
+      "rejected": 0
+    },
+    "order_payments": {
+      "valid": 103886,
+      "rejected": 0
+    },
+    "order_reviews": {
+      "valid": 99224,
+      "rejected": 0
+    }
+  },
+  "foreign_keys": {
+    "products.product_category_name -> category_translation.product_category_name": {
+      "orphans": 13,
+      "severity": "warn",
+      "orphan_values_sample": [
+        "pc_gamer",
+        "portateis_cozinha_e_preparadores_de_alimentos"
+      ]
+    },
+    "orders.customer_id -> customers.customer_id": {
+      "orphans": 0,
+      "severity": "error",
+      "orphan_values_sample": []
+    },
+    "order_items.order_id -> orders.order_id": {
+      "orphans": 0,
+      "severity": "error",
+      "orphan_values_sample": []
+    },
+    "order_items.product_id -> products.product_id": {
+      "orphans": 0,
+      "severity": "error",
+      "orphan_values_sample": []
+    },
+    "order_items.seller_id -> sellers.seller_id": {
+      "orphans": 0,
+      "severity": "error",
+      "orphan_values_sample": []
+    },
+    "order_payments.order_id -> orders.order_id": {
+      "orphans": 0,
+      "severity": "error",
+      "orphan_values_sample": []
+    },
+    "order_reviews.order_id -> orders.order_id": {
+      "orphans": 0,
+      "severity": "error",
+      "orphan_values_sample": []
+    }
+  },
+  "blocking_failures": []
+}

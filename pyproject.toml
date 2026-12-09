@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commerceiq"
+version = "1.0.0"
+description = "End-to-end e-commerce intelligence platform on the Olist Brazilian marketplace dataset"
+authors = [{ name = "Vansh Talreja" }]
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+include = ["commerceiq*", "ingestion*", "analytics*", "ml*", "dashboard*", "bi*", "cloud*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["dbt_commerceiq", "notebooks", "orchestration/logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "W"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: requires a running PostgreSQL warehouse (WAREHOUSE_URL)",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

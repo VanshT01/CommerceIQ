@@ -1,0 +1,233 @@
+version: 2
+
+models:
+  - name: mart_daily_revenue
+    description: >
+      Purpose: daily marketplace trading view for executives and operations (order volume, GMV,
+      rolling trends, holiday/event effects). Grain: one row per calendar day between the first and
+      last purchase date; days without orders are zero-filled.
+    columns:
+      - name: order_date
+        description: Calendar date of purchase.
+        tests: [unique, not_null]
+      - name: valid_orders
+        description: Orders whose status is not canceled/unavailable.
+        tests: [not_null, non_negative]
+      - name: gmv
+        description: Gross merchandise value (item price + freight, BRL) of valid orders. Not Olist corporate revenue.
+        tests: [not_null, non_negative]
+      - name: payments_observed
+        description: Sum of customer payment records for valid orders (can differ from GMV, e.g. installment interest, vouchers).
+      - name: gmv_rolling_7d
+        description: Trailing 7-day GMV sum (window function, ROWS BETWEEN 6 PRECEDING AND CURRENT ROW).
+      - name: orders_rolling_28d_avg
+        description: Trailing 28-day average of valid orders per day.
+      - name: is_in_analysis_window
+        description: Date falls in the complete-month analysis window.
+
+  - name: mart_monthly_revenue
+    description: >
+      Purpose: executive monthly performance with growth rates that are only reported for
+      reliable, comparable months. Grain: one row per calendar month in the data coverage.
+    columns:
+      - name: month
+        description: First day of the month.
+        tests: [unique, not_null]
+      - name: gmv
+        description: GMV of valid orders (BRL).
+        tests: [non_negative]
+      - name: is_fully_observed
+        description: The dataset's coverage spans the entire month.
+      - name: is_sparse
+        description: Fewer than 10% of the median monthly valid orders (onboarding or data cut-off months).
+      - name: is_reliable
+        description: Fully observed and not sparse. Growth rates require reliable current and comparison months.
+      - name: gmv_mom_growth
+        description: (GMV - previous month GMV) / previous month GMV; NULL unless both months are reliable.
+      - name: gmv_yoy_growth
+        description: Growth versus the same month one year earlier; NULL unless both are reliable. Early-2017 months are ramp-up months, so 2018 YoY rates are inflated.
+      - name: new_customers
+        description: People (customer_unique_id) whose first valid purchase falls in the month.
+      - name: returning_customers
+        description: Active customers minus new customers.
+      - name: comparison_note
+        description: Human-readable reason a period comparison is unavailable or misleading.
+
+  - name: mart_customer_overview
+    description: >
+      Purpose: one profile per person for customer analytics. Grain: one row per customer_unique_id
+      with a valid order on or before the analysis end date. All value is OBSERVED historical spend
+      (not predicted CLV).
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+      - name: observed_orders
+        description: Valid orders in the observation period.
+        tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 1, max_value: 100}
+      - name: observed_gmv
+        description: Sum of order GMV for the person's valid orders (BRL).
+        tests: [non_negative]
+      - name: recency_days
+        description: Days from last purchase to the reference date var(rfm_reference_date).
+        tests: [non_negative]
+      - name: observation_days
+        description: Days from first purchase to the reference date - the time the customer has had to repeat (time at risk).
+      - name: days_to_second_purchase
+        description: Days between first and second valid purchase (NULL for one-time customers).
+
+  - name: mart_customer_rfm
+    description: >
+      Purpose: interpretable customer segmentation for marketing and CRM. Grain: one row per
+      customer in mart_customer_overview. See model SQL header for the scoring rules.
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+      - name: r_score
+        description: Recency quintile score 1-5 (5 = most recent), tie-safe via percent_rank.
+      - name: f_score
+        description: Frequency tier 1 (one order), 2 (two orders), 3 (three or more).
+        tests:
+          - accepted_values:
+              arguments: {values: [1, 2, 3], quote: false}
+      - name: m_score
+        description: Monetary quintile score 1-5 (5 = highest observed spend).
+      - name: segment
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Champions, Loyal Repeat, At-Risk Repeat, Promising New, High-Value Lapsed, One-Time Purchasers, Inactive]
+
+  - name: mart_customer_cohorts
+    description: >
+      Purpose: acquisition-cohort retention and value curves. Grain: one row per (cohort_month,
+      period_number) for OBSERVABLE periods only (right-censored).
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [cohort_month, period_number]
+    columns:
+      - name: cohort_month
+        description: Month of the person's first valid purchase.
+      - name: period_number
+        description: Months since the cohort month (0 = acquisition month).
+      - name: retention_rate
+        description: Share of the cohort that purchased in that month (not a churn rate).
+      - name: cumulative_repeat_rate
+        description: Share of the cohort that has made a second purchase by this period.
+      - name: cumulative_gmv_per_customer
+        description: Cumulative observed GMV per acquired customer by this period (BRL).
+
+  - name: mart_category_performance
+    description: >
+      Purpose: category portfolio analysis incl. Pareto concentration and satisfaction. Grain: one
+      row per product category over the analysis window.
+    columns:
+      - name: category_name
+        tests: [unique, not_null]
+      - name: gmv
+        description: Item-grain GMV (price + freight) for the category.
+        tests: [non_negative]
+      - name: cumulative_gmv_share
+        description: Running share of total GMV with categories ordered by GMV desc (Pareto curve).
+        tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 1.000001}
+      - name: late_rate
+        description: Late share among delivered orders containing the category (not additive across categories).
+      - name: avg_review_score
+        description: Mean primary review score of orders containing the category.
+      - name: gmv_growth_jan_aug_yoy
+        description: Jan-Aug 2018 vs Jan-Aug 2017 GMV growth; NULL when 2017 base < R$10k.
+
+  - name: mart_category_monthly
+    description: "Purpose: category trends and seasonality. Grain: one row per (category, month)."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [category_name, month]
+
+  - name: mart_seller_performance
+    description: >
+      Purpose: seller scorecard for marketplace managers. Grain: one row per seller active in the
+      analysis window. Service metrics are attributed only on single-seller orders; ranking requires
+      var(min_seller_orders) attributable delivered orders.
+    columns:
+      - name: seller_id
+        tests: [unique, not_null]
+      - name: gmv
+        description: GMV of the seller's own items (exact attribution).
+        tests: [non_negative]
+      - name: on_time_rate
+        description: On-time share of the seller's attributable (single-seller) delivered orders.
+        tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 1}
+      - name: composite_score
+        description: 0-100 weighted percentile score (35% on-time, 35% review, 15% hand-off, 15% non-cancellation); NULL if not rankable.
+        tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 100}
+      - name: performance_tier
+        tests:
+          - accepted_values:
+              arguments:
+                values: [Insufficient volume, Bottom 10%, Below median, Above median, Top 10%]
+
+  - name: mart_delivery_performance
+    description: "Purpose: logistics monitoring. Grain: one row per (purchase_month, customer_state) over delivered orders."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [purchase_month, customer_state]
+    columns:
+      - name: late_rate
+        description: Share of delivered orders delivered after the promised date.
+        tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 1}
+      - name: avg_distance_km
+        description: Mean straight-line distance between customer and primary-seller zip centroids (not route distance).
+
+  - name: mart_geographic_performance
+    description: "Purpose: regional demand, service and supply comparison. Grain: one row per Brazilian state (27 rows)."
+    columns:
+      - name: state_code
+        tests: [unique, not_null]
+      - name: gmv_share
+        description: Share of analysis-window GMV from customers in the state.
+      - name: same_state_seller_share
+        description: Share of orders whose primary seller is in the customer's state.
+
+  - name: mart_payment_analysis
+    description: "Purpose: payment-method mix and instalment behaviour. Grain: one row per (month, payment_type) for valid orders."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [month, payment_type]
+
+  - name: mart_review_analysis
+    description: "Purpose: satisfaction vs delivery promise. Grain: one row per (purchase_month, delivery_bucket, review_score)."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [purchase_month, delivery_bucket, review_score]
+
+  - name: mart_executive_kpis
+    description: >
+      Purpose: headline KPI tiles. Grain: one row per reporting scope (analysis_window, full_history,
+      last_complete_month, prior_month, same_month_prior_year).
+    columns:
+      - name: period_scope
+        tests:
+          - unique
+          - accepted_values:
+              arguments:
+                values: [analysis_window, full_history, last_complete_month, prior_month, same_month_prior_year]
+      - name: repeat_customer_rate
+        description: Share of customers (customer_unique_id) with 2+ valid orders WITHIN the scope.
+      - name: on_time_rate
+        description: Share of delivered orders delivered on or before the promised date.

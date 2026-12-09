@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: fact_orders
+    description: >
+      Grain: one row per order (all statuses). Order-level money comes from items aggregated to the
+      order BEFORE joining, so GMV is never inflated by multiple payments or reviews.
+      Incremental (delete+insert on order_id with a look-back window).
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_unique_id
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_customers'), field: customer_unique_id}
+      - name: purchase_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: order_gmv
+        description: "items_value + freight_value (BRL). Zero for orders without items."
+        tests: [not_null, non_negative]
+      - name: payment_total
+        description: Sum of all payment sequences for the order (BRL).
+        tests: [not_null, non_negative]
+      - name: delivery_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [late, on_time, not_delivered, canceled]
+      - name: review_score
+        tests:
+          - value_between:
+              arguments: {min_value: 1, max_value: 5}
+      - name: delivery_days
+        description: Days from purchase to customer delivery.
+        tests: [non_negative]
+      - name: estimated_delivery_date
+        tests: [not_null]
+  - name: fact_order_items
+    description: "Grain: one row per order item (order_id, order_item_id). Incremental."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [order_id, order_item_id]
+      - row_count_matches:
+          arguments:
+            compare_model: ref('stg_olist__order_items')
+    columns:
+      - name: order_id
+        tests:
+          - relationships: {to: ref('fact_orders'), field: order_id}
+      - name: product_id
+        tests:
+          - relationships: {to: ref('dim_products'), field: product_id}
+      - name: seller_id
+        tests:
+          - relationships: {to: ref('dim_sellers'), field: seller_id}
+      - name: price
+        tests: [not_null, non_negative]
+      - name: freight_value
+        tests: [not_null, non_negative]
+  - name: fact_payments
+    description: "Grain: one row per payment sequence within an order."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [order_id, payment_sequential]
+    columns:
+      - name: payment_value
+        tests: [not_null, non_negative]
+      - name: order_id
+        tests:
+          - relationships: {to: ref('fact_orders'), field: order_id}
+  - name: fact_reviews
+    description: "Grain: one row per (review_id, order_id)."
+    tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [review_id, order_id]
+    columns:
+      - name: review_score
+        tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 1, max_value: 5}

@@ -1,0 +1,86 @@
+# CommerceIQ local infrastructure.
+#   docker compose up -d warehouse                 -> PostgreSQL 16 analytical warehouse on localhost:5433
+#   docker compose --profile airflow up -d         -> + Airflow 3 (standalone) on http://localhost:8080
+#   docker compose --profile dashboard up -d       -> + Streamlit dashboard on http://localhost:8501
+name: commerceiq
+
+x-warehouse-env: &warehouse-env
+  WAREHOUSE_HOST: warehouse
+  WAREHOUSE_PORT: "5432"
+  WAREHOUSE_DB: commerceiq
+  WAREHOUSE_USER: commerceiq
+  WAREHOUSE_PASSWORD: ${WAREHOUSE_PASSWORD:-commerceiq_local_dev}
+
+services:
+  warehouse:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: commerceiq
+      POSTGRES_USER: commerceiq
+      POSTGRES_PASSWORD: ${WAREHOUSE_PASSWORD:-commerceiq_local_dev}
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=32MB", "-c", "max_connections=100"]
+    ports:
+      - "5433:5432"
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+      - ./warehouse/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./warehouse/airflow_db.sql:/docker-entrypoint-initdb.d/02_airflow_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U commerceiq -d commerceiq"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  airflow:
+    profiles: ["airflow"]
+    build:
+      context: .
+      dockerfile: orchestration/Dockerfile.airflow
+    image: commerceiq-airflow:latest
+    depends_on:
+      warehouse:
+        condition: service_healthy
+    environment:
+      <<: *warehouse-env
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/commerceiq/orchestration/dags
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@warehouse:5432/airflow
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: admin:admin
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/simple_auth_passwords.json
+      AIRFLOW__CORE__PARALLELISM: "4"
+      AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
+      COMMERCEIQ_HOME: /opt/commerceiq
+      COMMERCEIQ_PYTHON: /opt/commerceiq-venv/bin/python
+      DBT_PROFILES_DIR: /opt/commerceiq/dbt_commerceiq
+      LOG_FORMAT: json
+    command: ["standalone"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/opt/commerceiq
+      - airflow_logs:/opt/airflow/logs
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/api/v2/version || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+
+  dashboard:
+    profiles: ["dashboard"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: commerceiq-dashboard:latest
+    depends_on:
+      warehouse:
+        condition: service_healthy
+    environment:
+      <<: *warehouse-env
+      COMMERCEIQ_DATA_BACKEND: ${COMMERCEIQ_DATA_BACKEND:-postgres}
+    ports:
+      - "8501:8501"
+
+volumes:
+  warehouse_data:
+  airflow_logs:

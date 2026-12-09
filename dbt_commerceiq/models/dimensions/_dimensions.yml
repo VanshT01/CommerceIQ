@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Grain: one row per calendar day (2016-01-01..2018-12-31). Key: date_key (YYYYMMDD integer)."
+    columns:
+      - name: date_key
+        description: Integer surrogate key YYYYMMDD.
+        tests: [unique, not_null]
+      - name: calendar_date
+        tests: [unique, not_null]
+      - name: is_in_analysis_window
+        description: TRUE for dates inside the complete-month analysis window (vars analysis_start_date..analysis_end_date).
+  - name: dim_geography
+    description: "Grain: one row per 5-digit zip prefix. Natural key zip_code_prefix. Coordinates are area medians."
+    columns:
+      - name: zip_code_prefix
+        tests: [unique, not_null]
+      - name: state_code
+        tests: [not_null]
+      - name: region
+        description: Brazilian macro-region (North, Northeast, Center-West, Southeast, South).
+        tests:
+          - accepted_values:
+              arguments:
+                values: [North, Northeast, Center-West, Southeast, South]
+  - name: dim_customers
+    description: "Grain: one row per person (customer_unique_id, natural key). Attributes from the most recent order."
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+      - name: customer_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: [one_time, repeat, no_valid_orders]
+      - name: lifetime_gmv
+        description: Observed historical GMV of valid orders (NOT predicted CLV).
+        tests: [non_negative]
+  - name: dim_products
+    description: "Grain: one row per product (natural key product_id)."
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: dim_sellers
+    description: "Grain: one row per seller (natural key seller_id)."
+    columns:
+      - name: seller_id
+        tests: [unique, not_null]

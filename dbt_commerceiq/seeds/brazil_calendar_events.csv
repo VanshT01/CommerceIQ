@@ -1,0 +1,46 @@
+event_date,event_name,event_type
+2016-01-01,Confraternizacao Universal (New Year),national_holiday
+2016-02-08,Carnaval (Monday),optional_holiday
+2016-02-09,Carnaval (Tuesday),optional_holiday
+2016-03-25,Sexta-feira Santa (Good Friday),national_holiday
+2016-04-21,Tiradentes,national_holiday
+2016-05-01,Dia do Trabalho (Labour Day),national_holiday
+2016-05-08,Dia das Maes (Mother's Day),commercial_event
+2016-05-26,Corpus Christi,optional_holiday
+2016-08-14,Dia dos Pais (Father's Day),commercial_event
+2016-09-07,Independencia do Brasil,national_holiday
+2016-10-12,Nossa Senhora Aparecida,national_holiday
+2016-11-02,Finados,national_holiday
+2016-11-15,Proclamacao da Republica,national_holiday
+2016-11-25,Black Friday,commercial_event
+2016-12-25,Natal (Christmas),national_holiday
+2017-01-01,Confraternizacao Universal (New Year),national_holiday
+2017-02-27,Carnaval (Monday),optional_holiday
+2017-02-28,Carnaval (Tuesday),optional_holiday
+2017-04-14,Sexta-feira Santa (Good Friday),national_holiday
+2017-04-21,Tiradentes,national_holiday
+2017-05-01,Dia do Trabalho (Labour Day),national_holiday
+2017-05-14,Dia das Maes (Mother's Day),commercial_event
+2017-06-15,Corpus Christi,optional_holiday
+2017-08-13,Dia dos Pais (Father's Day),commercial_event
+2017-09-07,Independencia do Brasil,national_holiday
+2017-10-12,Nossa Senhora Aparecida,national_holiday
+2017-11-02,Finados,national_holiday
+2017-11-15,Proclamacao da Republica,national_holiday
+2017-11-24,Black Friday,commercial_event
+2017-12-25,Natal (Christmas),national_holiday
+2018-01-01,Confraternizacao Universal (New Year),national_holiday
+2018-02-12,Carnaval (Monday),optional_holiday
+2018-02-13,Carnaval (Tuesday),optional_holiday
+2018-03-30,Sexta-feira Santa (Good Friday),national_holiday
+2018-04-21,Tiradentes,national_holiday
+2018-05-01,Dia do Trabalho (Labour Day),national_holiday
+2018-05-13,Dia das Maes (Mother's Day),commercial_event
+2018-05-31,Corpus Christi,optional_holiday
+2018-08-12,Dia dos Pais (Father's Day),commercial_event
+2018-09-07,Independencia do Brasil,national_holiday
+2018-10-12,Nossa Senhora Aparecida,national_holiday
+2018-11-02,Finados,national_holiday
+2018-11-15,Proclamacao da Republica,national_holiday
+2018-11-23,Black Friday,commercial_event
+2018-12-25,Natal (Christmas),national_holiday

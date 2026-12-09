@@ -1,0 +1,61 @@
+name: commerceiq
+version: "1.0.0"
+config-version: 2
+profile: commerceiq
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Analysis window: complete, densely populated months only (see docs/metric_definitions.md).
+  # 2016 months are sparse onboarding months (Nov-2016 has zero orders) and Sep/Oct-2018 contain
+  # only a few dozen orders at the data snapshot, so period-over-period metrics use this window.
+  analysis_start_date: "2017-01-01"
+  analysis_end_date: "2018-08-31"
+  # Customer recency reference date = day after the analysis window.
+  rfm_reference_date: "2018-09-01"
+  # Minimum attributable delivered orders before a seller is ranked.
+  min_seller_orders: 30
+  # Incremental facts re-process this many days before the current high-water mark to absorb
+  # late-arriving status/delivery updates.
+  incremental_lookback_days: 45
+  # Chronological batch simulation (scripts/incremental_demo.sh): when set, only orders purchased
+  # before this date are visible to the pipeline.
+  batch_end_date: null
+
+seeds:
+  commerceiq:
+    +schema: staging
+    brazil_states:
+      +column_types: {state_code: text, state_name: text, region: text}
+    brazil_calendar_events:
+      +column_types: {event_date: date, event_name: text, event_type: text}
+    category_translation_overrides:
+      +column_types: {product_category_name: text, product_category_name_english: text}
+
+models:
+  commerceiq:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    dimensions:
+      +schema: warehouse
+      +materialized: table
+    facts:
+      +schema: warehouse
+      +materialized: table
+    marts:
+      +schema: analytics
+      +materialized: table
+
+tests:
+  commerceiq:
+    +store_failures: false
