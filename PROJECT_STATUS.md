@@ -19,9 +19,10 @@ Machine: Apple M2, 8 GB RAM, 8 CPUs, macOS; Docker; PostgreSQL 16; Python 3.11.
 | M11 Documentation & deployment prep | Verified | README (generated metrics), `docs/*`, interview guide, resume bullets; deployment steps documented (nothing published) |
 
 ## Not done / needs the owner
-- **Publishing**: no git push, no Streamlit Community Cloud app, no Tableau Public workbook. Each needs the owner's accounts and approval.
+- **Repository**: pushed to a **private** GitHub repo (VanshT01/CommerceIQ) on 2026-12-09 with the owner's approval. Not public.
+- **Publishing**: no Streamlit Community Cloud app and no Tableau Public workbook. Each needs the owner's accounts and approval.
 - **Cloud**: no AWS S3 bucket or Snowflake account was used (credentials and cost approval needed).
-- **CI**: `.github/workflows/ci.yml` was validated locally step by step (same commands) but has not run on GitHub, since nothing was pushed.
+- **CI**: GitHub Actions run 48245964320 passed all 4 jobs (lint, unit tests, synthetic pipeline + dbt build + integration tests, dashboard smoke). Annotation: actions/checkout@v4 and setup-python@v5 target the deprecated Node 20.
 - **Unit-test coverage** of Python modules is 23% by line. Most analytics and ML code reads the warehouse and is exercised by the pipeline runs and integration tests rather than unit tests.
 
 ## Decisions log
