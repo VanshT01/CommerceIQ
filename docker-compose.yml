@@ -46,11 +46,12 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__CORE__DAGS_FOLDER: /opt/commerceiq/orchestration/dags
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@warehouse:5432/airflow
-      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: admin:admin
-      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/simple_auth_passwords.json
+      # Local development only: every UI user is an admin and no login is required.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
       AIRFLOW__CORE__PARALLELISM: "4"
       AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
       COMMERCEIQ_HOME: /opt/commerceiq
+      COMMERCEIQ_RAW_DIR: /opt/commerceiq/data/raw/olist
       COMMERCEIQ_PYTHON: /opt/commerceiq-venv/bin/python
       DBT_PROFILES_DIR: /opt/commerceiq/dbt_commerceiq
       LOG_FORMAT: json

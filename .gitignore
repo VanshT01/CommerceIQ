@@ -37,3 +37,6 @@ orchestration/airflow_home/
 .DS_Store
 .idea/
 .vscode/
+ml/artifacts/*/
+!ml/artifacts/.gitkeep
+reports/validation/

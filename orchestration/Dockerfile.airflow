@@ -1,0 +1,15 @@
+# Airflow 3 image with the CommerceIQ pipeline installed in an ISOLATED virtualenv.
+# Airflow pins its own dependency set (SQLAlchemy, etc.); the pipeline needs SQLAlchemy 2 and dbt 1.10,
+# so tasks run `/opt/commerceiq-venv/bin/python -m ...` via BashOperator instead of sharing packages.
+FROM apache/airflow:3.3.2-python3.11
+
+USER root
+RUN python -m venv /opt/commerceiq-venv && chown -R airflow: /opt/commerceiq-venv
+USER airflow
+
+COPY requirements-pipeline.txt /tmp/requirements-pipeline.txt
+RUN /opt/commerceiq-venv/bin/pip install --no-cache-dir --upgrade pip \
+ && /opt/commerceiq-venv/bin/pip install --no-cache-dir -r /tmp/requirements-pipeline.txt
+
+ENV PATH="/home/airflow/.local/bin:${PATH}" \
+    PYTHONPATH="/opt/commerceiq"
